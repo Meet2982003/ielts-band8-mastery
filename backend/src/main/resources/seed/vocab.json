@@ -1,0 +1,402 @@
+[
+  {
+    "word": "Mitigate",
+    "phonetic": "/ˈmɪt.ɪ.ɡeɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Make less severe, serious, or painful.",
+    "collocation": "mitigate the adverse effects",
+    "exampleSentence": "Urban tree canopies significantly mitigate peak summer heatwaves.",
+    "bandLevel": "8.0+",
+    "topic": "Environment"
+  },
+  {
+    "word": "Exacerbate",
+    "phonetic": "/ɪɡˈzæs.ə.beɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Make a problem, bad situation, or negative feeling worse.",
+    "collocation": "exacerbate inequality",
+    "exampleSentence": "Unchecked housing inflation can exacerbate social inequality in major cities.",
+    "bandLevel": "8.5",
+    "topic": "Society"
+  },
+  {
+    "word": "Ubiquitous",
+    "phonetic": "/juːˈbɪk.wɪ.təs/",
+    "partOfSpeech": "adj",
+    "definition": "Present, appearing, or found everywhere.",
+    "collocation": "ubiquitous digital platforms",
+    "exampleSentence": "Smartphones have become ubiquitous across virtually every demographic.",
+    "bandLevel": "8.0+",
+    "topic": "Technology"
+  },
+  {
+    "word": "Disproportionate",
+    "phonetic": "/ˌdɪs.prəˈpɔː.ʃən.ət/",
+    "partOfSpeech": "adj",
+    "definition": "Too large or too small in comparison with something else.",
+    "collocation": "a disproportionate burden",
+    "exampleSentence": "Rising fuel taxes place a disproportionate burden on rural commuters.",
+    "bandLevel": "8.5",
+    "topic": "Economy"
+  },
+  {
+    "word": "Predominantly",
+    "phonetic": "/prɪˈdɒm.ɪ.nənt.li/",
+    "partOfSpeech": "adverb",
+    "definition": "Mainly; for the most part.",
+    "collocation": "predominantly driven by",
+    "exampleSentence": "The surge in renewable output was predominantly driven by utility solar.",
+    "bandLevel": "8.0+",
+    "topic": "Academic"
+  },
+  {
+    "word": "Trajectory",
+    "phonetic": "/trəˈdʒek.tər.i/",
+    "partOfSpeech": "noun",
+    "definition": "The path or progression followed over time.",
+    "collocation": "an upward trajectory",
+    "exampleSentence": "Electric vehicle adoption followed a steep upward trajectory after 2021.",
+    "bandLevel": "8.0+",
+    "topic": "Task 1"
+  },
+  {
+    "word": "Plateau",
+    "phonetic": "/ˈplæt.əʊ/",
+    "partOfSpeech": "verb/noun",
+    "definition": "Reach a state of little or no change after growth.",
+    "collocation": "plateaued at roughly 40%",
+    "exampleSentence": "Library attendance plateaued after years of gradual decline.",
+    "bandLevel": "8.0+",
+    "topic": "Task 1"
+  },
+  {
+    "word": "Empirical",
+    "phonetic": "/ɪmˈpɪr.ɪ.kəl/",
+    "partOfSpeech": "adj",
+    "definition": "Based on verifiable observation or evidence rather than theory.",
+    "collocation": "empirical evidence",
+    "exampleSentence": "Policy reforms should rest upon rigorous empirical evidence.",
+    "bandLevel": "8.5",
+    "topic": "Science"
+  },
+  {
+    "word": "Incentivize",
+    "phonetic": "/ɪnˈsen.tɪ.vaɪz/",
+    "partOfSpeech": "verb",
+    "definition": "Motivate or encourage someone to do something.",
+    "collocation": "incentivize sustainable habits",
+    "exampleSentence": "Governments can incentivize recycling through deposit-return schemes.",
+    "bandLevel": "8.0+",
+    "topic": "Policy"
+  },
+  {
+    "word": "Undermine",
+    "phonetic": "/ˌʌn.dəˈmaɪn/",
+    "partOfSpeech": "verb",
+    "definition": "Gradually weaken or erode effectiveness.",
+    "collocation": "undermine public trust",
+    "exampleSentence": "Chronic misinformation threatens to undermine public trust in science.",
+    "bandLevel": "8.0+",
+    "topic": "Media"
+  },
+  {
+    "word": "Bolster",
+    "phonetic": "/ˈbəʊl.stər/",
+    "partOfSpeech": "verb",
+    "definition": "Support, strengthen, or prop up.",
+    "collocation": "bolster economic resilience",
+    "exampleSentence": "Targeted vocational training helps bolster workforce resilience.",
+    "bandLevel": "8.5",
+    "topic": "Economy"
+  },
+  {
+    "word": "Proliferation",
+    "phonetic": "/prəˌlɪf.əˈreɪ.ʃən/",
+    "partOfSpeech": "noun",
+    "definition": "Rapid increase in numbers or spread.",
+    "collocation": "proliferation of streaming",
+    "exampleSentence": "The proliferation of remote tools reshaped corporate real estate.",
+    "bandLevel": "8.5",
+    "topic": "Technology"
+  },
+  {
+    "word": "Resilience",
+    "phonetic": "/rɪˈzɪl.jəns/",
+    "partOfSpeech": "noun",
+    "definition": "Capacity to recover quickly from difficulties.",
+    "collocation": "climate resilience",
+    "exampleSentence": "Investing in sponge infrastructure boosts urban climate resilience.",
+    "bandLevel": "8.0+",
+    "topic": "Environment"
+  },
+  {
+    "word": "Equitable",
+    "phonetic": "/ˈek.wɪ.tə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "Fair and impartial across groups.",
+    "collocation": "equitable access to",
+    "exampleSentence": "Public libraries ensure equitable access to digital resources.",
+    "bandLevel": "8.0+",
+    "topic": "Society"
+  },
+  {
+    "word": "Infrastructure",
+    "phonetic": "/ˈɪn.frə.strʌk.tʃər/",
+    "partOfSpeech": "noun",
+    "definition": "Basic physical and organizational structures.",
+    "collocation": "aging transit infrastructure",
+    "exampleSentence": "Upgrading aging rail infrastructure stimulates regional productivity.",
+    "bandLevel": "7.5+",
+    "topic": "Cities"
+  },
+  {
+    "word": "Fluctuate",
+    "phonetic": "/ˈflʌk.tʃu.eɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Rise and fall irregularly in number or amount.",
+    "collocation": "fluctuate modestly between",
+    "exampleSentence": "Tourism arrivals fluctuated modestly before rebounding sharply.",
+    "bandLevel": "8.0+",
+    "topic": "Task 1"
+  },
+  {
+    "word": "Diminish",
+    "phonetic": "/dɪˈmɪn.ɪʃ/",
+    "partOfSpeech": "verb",
+    "definition": "Make or become less.",
+    "collocation": "diminish returns over time",
+    "exampleSentence": "Excessive screen time before bed can diminish sleep quality.",
+    "bandLevel": "8.0+",
+    "topic": "Health"
+  },
+  {
+    "word": "Catalyst",
+    "phonetic": "/ˈkæt.əl.ɪst/",
+    "partOfSpeech": "noun",
+    "definition": "Something that precipitates an important event or change.",
+    "collocation": "act as a catalyst for",
+    "exampleSentence": "Lower battery costs served as a catalyst for clean grid expansion.",
+    "bandLevel": "8.5",
+    "topic": "Academic"
+  },
+  {
+    "word": "Demographic",
+    "phonetic": "/ˌdem.əˈɡræf.ɪk/",
+    "partOfSpeech": "noun/adj",
+    "definition": "Relating to the structure of populations.",
+    "collocation": "an ageing demographic",
+    "exampleSentence": "Japan is adapting workplace automation for an ageing demographic.",
+    "bandLevel": "8.0+",
+    "topic": "Society"
+  },
+  {
+    "word": "Allocate",
+    "phonetic": "/ˈæl.ə.keɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Distribute resources for a particular purpose.",
+    "collocation": "allocate funding toward",
+    "exampleSentence": "Ministries should allocate more funding toward preventive medicine.",
+    "bandLevel": "8.0+",
+    "topic": "Policy"
+  },
+  {
+    "word": "Nuanced",
+    "phonetic": "/ˈnjuː.ɑːnst/",
+    "partOfSpeech": "adj",
+    "definition": "Characterized by subtle shades of meaning.",
+    "collocation": "a nuanced perspective",
+    "exampleSentence": "Band 8 essays present a nuanced perspective rather than extremes.",
+    "bandLevel": "8.5",
+    "topic": "Academic"
+  },
+  {
+    "word": "Pragmatic",
+    "phonetic": "/præɡˈmæt.ɪk/",
+    "partOfSpeech": "adj",
+    "definition": "Dealing with problems sensibly and realistically.",
+    "collocation": "a pragmatic compromise",
+    "exampleSentence": "Combining public transit with congestion pricing is a pragmatic solution.",
+    "bandLevel": "8.5",
+    "topic": "Policy"
+  },
+  {
+    "word": "Feasible",
+    "phonetic": "/ˈfiː.zə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "Possible and practical to do easily.",
+    "collocation": "economically feasible",
+    "exampleSentence": "Full grid decarbonization is increasingly feasible technologically.",
+    "bandLevel": "8.0+",
+    "topic": "Academic"
+  },
+  {
+    "word": "Detrimental",
+    "phonetic": "/ˌdet.rɪˈmen.təl/",
+    "partOfSpeech": "adj",
+    "definition": "Tending to cause harm.",
+    "collocation": "detrimental impact on",
+    "exampleSentence": "Sleep deprivation exerts a detrimental impact on working memory.",
+    "bandLevel": "8.0+",
+    "topic": "Health"
+  },
+  {
+    "word": "Indispensable",
+    "phonetic": "/ˌɪn.dɪˈspen.sə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "Absolutely necessary.",
+    "collocation": "indispensable skill set",
+    "exampleSentence": "Critical reading has become an indispensable skill in the AI era.",
+    "bandLevel": "8.5",
+    "topic": "Education"
+  },
+  {
+    "word": "Cohesion",
+    "phonetic": "/kəʊˈhiː.ʒən/",
+    "partOfSpeech": "noun",
+    "definition": "The action or fact of forming a united whole.",
+    "collocation": "social cohesion",
+    "exampleSentence": "Shared public spaces strengthen neighborhood social cohesion.",
+    "bandLevel": "8.0+",
+    "topic": "Society"
+  },
+  {
+    "word": "Marginal",
+    "phonetic": "/ˈmɑː.dʒɪ.nəl/",
+    "partOfSpeech": "adj",
+    "definition": "Small and not very important.",
+    "collocation": "a marginal increase",
+    "exampleSentence": "Only a marginal increase occurred in print newspaper sales.",
+    "bandLevel": "8.0+",
+    "topic": "Task 1"
+  },
+  {
+    "word": "Substantial",
+    "phonetic": "/səbˈstæn.ʃəl/",
+    "partOfSpeech": "adj",
+    "definition": "Of considerable importance, size, or worth.",
+    "collocation": "substantial investment",
+    "exampleSentence": "Expanding high-speed rail requires substantial upfront investment.",
+    "bandLevel": "8.0+",
+    "topic": "Academic"
+  },
+  {
+    "word": "Preclude",
+    "phonetic": "/prɪˈkluːd/",
+    "partOfSpeech": "verb",
+    "definition": "Prevent from happening; make impossible.",
+    "collocation": "preclude simplistic answers",
+    "exampleSentence": "Complex ethical dilemmas preclude simplistic policy answers.",
+    "bandLevel": "9.0",
+    "topic": "Academic"
+  },
+  {
+    "word": "Inherent",
+    "phonetic": "/ɪnˈhɪə.rənt/",
+    "partOfSpeech": "adj",
+    "definition": "Existing as a permanent, essential attribute.",
+    "collocation": "inherent trade-offs",
+    "exampleSentence": "Every urban planning choice involves inherent trade-offs.",
+    "bandLevel": "8.5",
+    "topic": "Academic"
+  },
+  {
+    "word": "Viable",
+    "phonetic": "/ˈvaɪ.ə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "Capable of working successfully.",
+    "collocation": "a viable alternative",
+    "exampleSentence": "Plant-based proteins are rapidly emerging as a viable alternative.",
+    "bandLevel": "8.0+",
+    "topic": "Environment"
+  },
+  {
+    "word": "Scrutinize",
+    "phonetic": "/ˈskruː.tɪ.naɪz/",
+    "partOfSpeech": "verb",
+    "definition": "Examine or inspect closely and thoroughly.",
+    "collocation": "scrutinize algorithmic bias",
+    "exampleSentence": "Regulators must scrutinize hiring algorithms for hidden bias.",
+    "bandLevel": "8.5",
+    "topic": "Technology"
+  },
+  {
+    "word": "Conducive",
+    "phonetic": "/kənˈdjuː.sɪv/",
+    "partOfSpeech": "adj",
+    "definition": "Making a certain situation or outcome likely or possible.",
+    "collocation": "conducive to deep focus",
+    "exampleSentence": "Quiet sunlit rooms are far more conducive to deep focus.",
+    "bandLevel": "8.5",
+    "topic": "Education"
+  },
+  {
+    "word": "Comprehensive",
+    "phonetic": "/ˌkɒm.prɪˈhen.sɪv/",
+    "partOfSpeech": "adj",
+    "definition": "Complete and including all or nearly all elements.",
+    "collocation": "a comprehensive framework",
+    "exampleSentence": "Cities need a comprehensive framework to reduce plastic waste.",
+    "bandLevel": "8.0+",
+    "topic": "Academic"
+  },
+  {
+    "word": "Autonomous",
+    "phonetic": "/ɔːˈtɒn.ə.məs/",
+    "partOfSpeech": "adj",
+    "definition": "Acting independently or self-governing.",
+    "collocation": "autonomous vehicles",
+    "exampleSentence": "Autonomous delivery robots are undergoing trials on campus streets.",
+    "bandLevel": "8.0+",
+    "topic": "Technology"
+  },
+  {
+    "word": "Consolidate",
+    "phonetic": "/kənˈsɒl.ɪ.deɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Make something physically stronger or more solid.",
+    "collocation": "consolidate long-term memory",
+    "exampleSentence": "Deep slow-wave sleep helps consolidate fragile new memories.",
+    "bandLevel": "8.5",
+    "topic": "Science"
+  },
+  {
+    "word": "Vulnerable",
+    "phonetic": "/ˈvʌl.nər.ə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "Exposed to the possibility of harm.",
+    "collocation": "vulnerable coastal regions",
+    "exampleSentence": "Low-lying islands remain acutely vulnerable to rising sea levels.",
+    "bandLevel": "8.0+",
+    "topic": "Environment"
+  },
+  {
+    "word": "Divergent",
+    "phonetic": "/daɪˈvɜː.dʒənt/",
+    "partOfSpeech": "adj",
+    "definition": "Tending to be different or develop in different directions.",
+    "collocation": "divergent growth patterns",
+    "exampleSentence": "The chart displays sharply divergent patterns across age brackets.",
+    "bandLevel": "8.5",
+    "topic": "Task 1"
+  },
+  {
+    "word": "Correlate",
+    "phonetic": "/ˈkɒr.ə.leɪt/",
+    "partOfSpeech": "verb",
+    "definition": "Have a mutual relationship or connection.",
+    "collocation": "closely correlate with",
+    "exampleSentence": "Reading habits strongly correlate with academic writing fluency.",
+    "bandLevel": "8.0+",
+    "topic": "Science"
+  },
+  {
+    "word": "Negligible",
+    "phonetic": "/ˈneɡ.lɪ.dʒə.bəl/",
+    "partOfSpeech": "adj",
+    "definition": "So small or unimportant as to be not worth considering.",
+    "collocation": "a negligible difference",
+    "exampleSentence": "Between 2018 and 2020, the gap remained negligible.",
+    "bandLevel": "8.5",
+    "topic": "Task 1"
+  }
+]

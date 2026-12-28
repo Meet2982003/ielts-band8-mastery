@@ -1,0 +1,13 @@
+node_modules/
+.next/
+target/
+.tools/
+.vscode/
+backend/.vscode/
+backend/.project
+backend/.classpath
+backend/.settings/
+backend/mvnw.cmd
+.env
+.env.local
+*.log
