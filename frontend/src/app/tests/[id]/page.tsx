@@ -298,7 +298,7 @@ export default function TestRunnerPage() {
   return (
     <div className="space-y-4">
       {/* Sticky Exam Timer Bar */}
-      <div className="sticky top-0 z-20 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 bg-canvas/92 backdrop-blur-xl safe-top">
+      <div className="sticky top-[56px] z-10 -mx-4 px-4 sm:mx-0 sm:px-0 py-2 bg-canvas/92 backdrop-blur-xl">
         <div className="rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2">
           <button
             type="button"

@@ -13,6 +13,7 @@ import {
   BookText,
   BookMarked,
 } from "lucide-react";
+import DailyPracticeTimer from "@/components/DailyPracticeTimer";
 
 const SIDEBAR_ITEMS = [
   { href: "/", label: "Home", icon: LayoutDashboard },
@@ -117,33 +118,41 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        {/* Mobile Header (hidden inside distraction-free test runner) */}
-        {!isTestRunner && (
-          <header className="lg:hidden sticky top-0 z-20 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 safe-top">
-            <div className="px-4 pb-2.5 flex items-center justify-between">
-              <Link href="/" className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-brand-dark via-brand to-mastery flex items-center justify-center text-white font-extrabold text-xs shadow-sm">
-                  8+
-                </div>
-                <div>
-                  <div className="font-extrabold text-[15px] tracking-tight text-ink leading-none">
-                    IELTS Mastery
-                  </div>
-                  <div className="text-[11px] font-medium text-muted mt-0.5">
-                    Target 8.0+ · Jan 6, 2027
-                  </div>
-                </div>
-              </Link>
-              <Link
-                href="/settings"
-                aria-label="Settings"
-                className="h-10 w-10 rounded-xl flex items-center justify-center bg-slate-100/80 text-slate-700 active:scale-95 transition"
-              >
-                <Settings className="w-[18px] h-[18px]" />
-              </Link>
+        {/* Always-Visible Sticky Top Header (Desktop + iPhone 15 Pro Max) */}
+        <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-slate-200/75 safe-top">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pb-2.5 lg:py-2.5 flex items-center justify-between gap-2">
+            {/* Left: Mobile Logo / Desktop Context Label */}
+            <Link href="/" className="flex items-center gap-2 lg:hidden shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-dark via-brand to-mastery flex items-center justify-center text-white font-extrabold text-[11px] shadow-sm">
+                8+
+              </div>
+              <div className="font-extrabold text-[14px] tracking-tight text-ink leading-none hidden sm:block">
+                IELTS 8+
+              </div>
+            </Link>
+
+            <div className="hidden lg:flex items-center gap-2 text-xs font-bold text-slate-600 shrink-0">
+              <span>Today&apos;s Active Practice Timer</span>
+              <span className="text-[11px] font-medium text-muted">
+                · Auto-pauses when idle or tab closed
+              </span>
             </div>
-          </header>
-        )}
+
+            {/* Center/Right: Always-Visible Daily Practice Timer + Mobile Settings */}
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 ml-auto">
+              <DailyPracticeTimer />
+              {!isTestRunner && (
+                <Link
+                  href="/settings"
+                  aria-label="Settings"
+                  className="lg:hidden h-8 w-8 rounded-xl flex items-center justify-center bg-slate-100/80 text-slate-700 active:scale-95 transition shrink-0"
+                >
+                  <Settings className="w-4 h-4" />
+                </Link>
+              )}
+            </div>
+          </div>
+        </header>
 
         <main
           className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${

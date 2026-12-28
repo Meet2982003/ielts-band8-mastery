@@ -23,6 +23,11 @@ export default function SettingsPage() {
       method: "PUT",
       body: JSON.stringify(profile),
     });
+    try {
+      localStorage.setItem("ielts_daily_target_seconds", String(Math.round(profile.dailyHours * 3600)));
+    } catch {
+      // ignore
+    }
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };

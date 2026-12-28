@@ -23,6 +23,7 @@ public class ApiController {
     private final StudyPlanTaskRepository taskRepo;
     private final VocabItemRepository vocabRepo;
     private final SavedWordRepository savedWordRepo;
+    private final DailyStudyLogRepository dailyStudyRepo;
     private final UserProfileRepository profileRepo;
     private final DashboardService dashboardService;
     private final IeltsScoringService scoringService;
@@ -34,6 +35,7 @@ public class ApiController {
                          StudyPlanTaskRepository taskRepo,
                          VocabItemRepository vocabRepo,
                          SavedWordRepository savedWordRepo,
+                         DailyStudyLogRepository dailyStudyRepo,
                          UserProfileRepository profileRepo,
                          DashboardService dashboardService,
                          IeltsScoringService scoringService,
@@ -43,6 +45,7 @@ public class ApiController {
         this.taskRepo = taskRepo;
         this.vocabRepo = vocabRepo;
         this.savedWordRepo = savedWordRepo;
+        this.dailyStudyRepo = dailyStudyRepo;
         this.profileRepo = profileRepo;
         this.dashboardService = dashboardService;
         this.scoringService = scoringService;
@@ -367,6 +370,55 @@ public class ApiController {
             return ResponseEntity.ok(Map.of("deleted", true, "word", word.trim().toLowerCase(Locale.ROOT)));
         }
         return ResponseEntity.ok(Map.of("deleted", false, "word", word.trim().toLowerCase(Locale.ROOT)));
+    }
+
+    @GetMapping("/daily-study")
+    public Map<String, Object> getDailyStudy() {
+        UserProfile profile = dashboardService.getOrCreateProfile();
+        LocalDate today = LocalDate.now();
+        int targetSeconds = (int) Math.round(Math.max(1.0, profile.getDailyHours()) * 3600);
+        DailyStudyLog log = dailyStudyRepo.findByStudyDate(today).orElseGet(() -> {
+            DailyStudyLog d = new DailyStudyLog();
+            d.setStudyDate(today);
+            d.setActiveSeconds(0);
+            d.setTargetSeconds(targetSeconds);
+            return d;
+        });
+        boolean completed = log.getActiveSeconds() >= targetSeconds;
+        return Map.of(
+                "date", today.toString(),
+                "activeSeconds", log.getActiveSeconds(),
+                "targetSeconds", targetSeconds,
+                "remainingSeconds", Math.max(0, targetSeconds - log.getActiveSeconds()),
+                "completed", completed
+        );
+    }
+
+    @PostMapping("/daily-study")
+    public Map<String, Object> syncDailyStudy(@RequestBody Map<String, Object> body) {
+        UserProfile profile = dashboardService.getOrCreateProfile();
+        LocalDate today = LocalDate.now();
+        int targetSeconds = (int) Math.round(Math.max(1.0, profile.getDailyHours()) * 3600);
+        int incoming = body.get("activeSeconds") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+
+        DailyStudyLog log = dailyStudyRepo.findByStudyDate(today).orElseGet(() -> {
+            DailyStudyLog d = new DailyStudyLog();
+            d.setStudyDate(today);
+            return d;
+        });
+        // Keep the highest elapsed seconds so multi-device sync never drops progress
+        log.setActiveSeconds(Math.max(log.getActiveSeconds(), incoming));
+        log.setTargetSeconds(targetSeconds);
+        log.setUpdatedAt(LocalDateTime.now());
+        dailyStudyRepo.save(log);
+
+        return Map.of(
+                "date", today.toString(),
+                "activeSeconds", log.getActiveSeconds(),
+                "targetSeconds", targetSeconds,
+                "remainingSeconds", Math.max(0, targetSeconds - log.getActiveSeconds()),
+                "completed", log.getActiveSeconds() >= targetSeconds
+        );
     }
 
     @GetMapping("/settings")
