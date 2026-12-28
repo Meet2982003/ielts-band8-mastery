@@ -13,6 +13,8 @@ public class StudyPlanTask {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long userId;
+
     @Column(nullable = false)
     private int dayNumber;
 
@@ -47,6 +49,8 @@ public class StudyPlanTask {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
     public int getDayNumber() { return dayNumber; }
     public void setDayNumber(int dayNumber) { this.dayNumber = dayNumber; }
     public LocalDate getScheduledDate() { return scheduledDate; }

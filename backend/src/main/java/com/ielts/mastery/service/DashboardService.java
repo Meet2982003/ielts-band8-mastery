@@ -11,47 +11,35 @@ import java.util.*;
 @Service
 public class DashboardService {
 
-    private final UserProfileRepository profileRepo;
     private final PracticeTestRepository testRepo;
     private final TestAttemptRepository attemptRepo;
     private final StudyPlanTaskRepository taskRepo;
     private final VocabItemRepository vocabRepo;
+    private final UserVocabProgressRepository vocabProgressRepo;
     private final IeltsScoringService scoringService;
+    private final AuthService authService;
 
-    public DashboardService(UserProfileRepository profileRepo,
-                            PracticeTestRepository testRepo,
+    public DashboardService(PracticeTestRepository testRepo,
                             TestAttemptRepository attemptRepo,
                             StudyPlanTaskRepository taskRepo,
                             VocabItemRepository vocabRepo,
-                            IeltsScoringService scoringService) {
-        this.profileRepo = profileRepo;
+                            UserVocabProgressRepository vocabProgressRepo,
+                            IeltsScoringService scoringService,
+                            AuthService authService) {
         this.testRepo = testRepo;
         this.attemptRepo = attemptRepo;
         this.taskRepo = taskRepo;
         this.vocabRepo = vocabRepo;
+        this.vocabProgressRepo = vocabProgressRepo;
         this.scoringService = scoringService;
+        this.authService = authService;
     }
 
-    public UserProfile getOrCreateProfile() {
-        return profileRepo.findAll().stream().findFirst().orElseGet(() -> {
-            UserProfile p = new UserProfile();
-            p.setStudentName("Meet");
-            p.setTargetBand(8.0);
-            p.setExamDate(LocalDate.of(2027, 1, 6));
-            p.setExamTrack("ACADEMIC");
-            p.setDailyHours(6.5);
-            p.setStreakDays(1);
-            p.setLastActiveDate(LocalDate.now());
-            return profileRepo.save(p);
-        });
-    }
-
-    public Map<String, Object> buildDashboard() {
-        UserProfile profile = getOrCreateProfile();
+    public Map<String, Object> buildDashboard(AppUser user) {
         LocalDate today = LocalDate.now();
-        long daysRemaining = Math.max(0, ChronoUnit.DAYS.between(today, profile.getExamDate()));
+        long daysRemaining = Math.max(0, ChronoUnit.DAYS.between(today, user.getExamDate()));
 
-        List<TestAttempt> allAttempts = attemptRepo.findAllByOrderByCreatedAtDesc();
+        List<TestAttempt> allAttempts = attemptRepo.findByUserIdOrderByCreatedAtDesc(user.getId());
         Map<String, Double> sectionAverages = new LinkedHashMap<>();
         Map<String, Integer> sectionCounts = new LinkedHashMap<>();
 
@@ -92,7 +80,7 @@ public class DashboardService {
             }
         }
 
-        List<StudyPlanTask> allTasks = taskRepo.findAllByOrderByDayNumberAscIdAsc();
+        List<StudyPlanTask> allTasks = taskRepo.findByUserIdOrderByDayNumberAscIdAsc(user.getId());
         long completedTasks = allTasks.stream().filter(StudyPlanTask::isCompleted).count();
         double planProgressPercent = allTasks.isEmpty() ? 0 : Math.round((completedTasks * 100.0) / allTasks.size());
 
@@ -104,17 +92,15 @@ public class DashboardService {
         }
 
         double totalMinutesPracticed = allAttempts.stream().mapToInt(TestAttempt::getDurationSeconds).sum() / 60.0;
-        double bandRatio = profile.getTargetBand() > 0 ? Math.min(1.0, currentOverall / profile.getTargetBand()) : 0;
+        double bandRatio = user.getTargetBand() > 0 ? Math.min(1.0, currentOverall / user.getTargetBand()) : 0;
         int readinessPercent = allAttempts.isEmpty()
                 ? (int) Math.round(planProgressPercent * 0.4)
                 : (int) Math.min(100, Math.round(bandRatio * 70 + planProgressPercent * 0.3));
 
-        // Recommended daily study hours auto-calculated from days left & gap
-        double bandGap = Math.max(0.5, profile.getTargetBand() - (currentOverall > 0 ? currentOverall : 6.5));
+        double bandGap = Math.max(0.5, user.getTargetBand() - (currentOverall > 0 ? currentOverall : 6.5));
         double autoHours = daysRemaining <= 0 ? 2.0
                 : Math.min(8.0, Math.max(3.5, Math.round(((bandGap * 22.0) / Math.max(1, daysRemaining)) * 2.0) / 2.0));
 
-        // Section catalog counts
         Map<String, Long> catalogCounts = new LinkedHashMap<>();
         catalogCounts.put("TOTAL", testRepo.count());
         catalogCounts.put("FULL_MOCK", testRepo.countBySection("FULL_MOCK"));
@@ -123,7 +109,6 @@ public class DashboardService {
         catalogCounts.put("WRITING", testRepo.countBySection("WRITING"));
         catalogCounts.put("SPEAKING", testRepo.countBySection("SPEAKING"));
 
-        // Score history for chart (oldest to newest, up to 14)
         List<Map<String, Object>> trend = new ArrayList<>();
         List<TestAttempt> chartList = new ArrayList<>(allAttempts.stream().limit(14).toList());
         Collections.reverse(chartList);
@@ -132,24 +117,25 @@ public class DashboardService {
             Map<String, Object> pt = new LinkedHashMap<>();
             pt.put("label", "#" + (i + 1) + " " + a.getSection().substring(0, 1));
             pt.put("band", a.getEstimatedBand());
-            pt.put("target", profile.getTargetBand());
+            pt.put("target", user.getTargetBand());
             pt.put("section", a.getSection());
             pt.put("title", a.getTestTitle());
             trend.add(pt);
         }
 
-        // Next recommended test in weakest section
         PracticeTest nextTest = testRepo.findTop6BySectionOrderByIdAsc(weakestSection).stream().findFirst().orElse(null);
 
-        long vocabMastered = vocabRepo.findAll().stream().filter(v -> v.getMasteryLevel() >= 3).count();
+        long vocabMastered = vocabProgressRepo.findByUserId(user.getId()).stream()
+                .filter(p -> p.getMasteryLevel() >= 3)
+                .count();
         long vocabTotal = vocabRepo.count();
 
         Map<String, Object> res = new LinkedHashMap<>();
-        res.put("profile", profile);
+        res.put("profile", authService.toPublicUser(user));
         res.put("daysRemaining", daysRemaining);
         res.put("currentOverallBand", currentOverall);
-        res.put("targetBand", profile.getTargetBand());
-        res.put("bandGap", Math.max(0.0, Math.round((profile.getTargetBand() - currentOverall) * 10.0) / 10.0));
+        res.put("targetBand", user.getTargetBand());
+        res.put("bandGap", Math.max(0.0, Math.round((user.getTargetBand() - currentOverall) * 10.0) / 10.0));
         res.put("readinessPercent", readinessPercent);
         res.put("recommendedDailyHours", autoHours);
         res.put("totalAttempts", allAttempts.size());

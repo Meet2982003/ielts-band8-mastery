@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface SavedWordRepository extends JpaRepository<SavedWord, Long> {
     List<SavedWord> findAllByOrderByCreatedAtDesc();
     Optional<SavedWord> findByWordIgnoreCase(String word);
+    List<SavedWord> findByUserIdOrderByCreatedAtDesc(Long userId);
+    Optional<SavedWord> findByUserIdAndWordIgnoreCase(Long userId, String word);
 }

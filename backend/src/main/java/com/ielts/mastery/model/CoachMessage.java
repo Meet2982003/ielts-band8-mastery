@@ -15,6 +15,8 @@ public class CoachMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long userId;
+
     @Column(nullable = false, length = 16)
     private String role; // USER, ASSISTANT
 
@@ -32,6 +34,14 @@ public class CoachMessage {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getRole() {

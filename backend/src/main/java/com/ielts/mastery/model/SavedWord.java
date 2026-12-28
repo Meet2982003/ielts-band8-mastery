@@ -9,13 +9,15 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "saved_words")
+@Table(name = "user_saved_words")
 public class SavedWord {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 120)
+    private Long userId;
+
+    @Column(nullable = false, length = 120)
     private String word;
 
     @Column(length = 120)
@@ -37,6 +39,8 @@ public class SavedWord {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
     public String getWord() { return word; }
     public void setWord(String word) { this.word = word; }
     public String getPhonetic() { return phonetic; }

@@ -13,6 +13,8 @@ public class TestAttempt {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long userId;
+
     @Column(nullable = false)
     private Long testId;
 
@@ -46,6 +48,8 @@ public class TestAttempt {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
     public Long getTestId() { return testId; }
     public void setTestId(Long testId) { this.testId = testId; }
     public String getTestSlug() { return testSlug; }

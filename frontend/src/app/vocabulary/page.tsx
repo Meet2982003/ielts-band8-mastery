@@ -126,41 +126,11 @@ export default function VocabularyPage() {
   const [flipped, setFlipped] = useState(true);
   const [showList, setShowList] = useState(false);
 
-  // Load saved words from PostgreSQL (+ one-time migration from localStorage), word banks, and curated 40 pack
+  // Load saved words strictly from PostgreSQL (per authenticated user)
   useEffect(() => {
     apiFetch<SavedWord[]>("/api/saved-words")
-      .then(async (dbWords) => {
-        setSavedWords(dbWords);
-        try {
-          const raw = localStorage.getItem(SAVED_KEY);
-          if (raw) {
-            const localList: SavedWord[] = JSON.parse(raw);
-            const dbSet = new Set(dbWords.map((d) => d.word.toLowerCase()));
-            const missing = localList.filter((l) => l.word && !dbSet.has(l.word.toLowerCase()));
-            if (missing.length > 0) {
-              for (const item of missing) {
-                await apiFetch<SavedWord>("/api/saved-words", {
-                  method: "POST",
-                  body: JSON.stringify(item),
-                }).catch(() => {});
-              }
-              const refreshed = await apiFetch<SavedWord[]>("/api/saved-words");
-              setSavedWords(refreshed);
-            }
-            localStorage.removeItem(SAVED_KEY);
-          }
-        } catch {
-          // ignore migration error
-        }
-      })
-      .catch(() => {
-        try {
-          const raw = localStorage.getItem(SAVED_KEY);
-          if (raw) setSavedWords(JSON.parse(raw));
-        } catch {
-          // ignore
-        }
-      });
+      .then((dbWords) => setSavedWords(dbWords))
+      .catch(() => setSavedWords([]));
     fetch("/data/ielts_words.json")
       .then((r) => r.json())
       .then((arr: string[]) => {

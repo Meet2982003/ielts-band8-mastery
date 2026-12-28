@@ -2,6 +2,7 @@ package com.ielts.mastery.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ielts.mastery.model.AppUser;
 import com.ielts.mastery.model.CoachMessage;
 import com.ielts.mastery.model.PracticeTest;
 import com.ielts.mastery.repository.CoachMessageRepository;
@@ -38,24 +39,25 @@ public class CoachService {
         this.scoringService = scoringService;
     }
 
-    public List<CoachMessage> getHistory() {
-        return messageRepo.findAllByOrderByCreatedAtAsc();
+    public List<CoachMessage> getHistory(AppUser user) {
+        return messageRepo.findByUserIdOrderByCreatedAtAsc(user.getId());
     }
 
-    @SuppressWarnings("unchecked")
-    public Map<String, Object> handleUserMessage(String userMessage) {
+    public Map<String, Object> handleUserMessage(AppUser user, String userMessage) {
         CoachMessage userMsg = new CoachMessage();
+        userMsg.setUserId(user.getId());
         userMsg.setRole("USER");
         userMsg.setContent(userMessage.trim());
         messageRepo.save(userMsg);
 
-        Map<String, Object> dash = dashboardService.buildDashboard();
-        String reply = tryExternalLlm(userMessage, dash);
+        Map<String, Object> dash = dashboardService.buildDashboard(user);
+        String reply = tryExternalLlm(user, userMessage, dash);
         if (reply == null || reply.isBlank()) {
-            reply = buildSmartCoachReply(userMessage, dash);
+            reply = buildSmartCoachReply(user, userMessage, dash);
         }
 
         CoachMessage assistantMsg = new CoachMessage();
+        assistantMsg.setUserId(user.getId());
         assistantMsg.setRole("ASSISTANT");
         assistantMsg.setContent(reply);
         assistantMsg.setMetaJson("{\"engine\":\"" + (hasExternalKey() ? "LLM+Telemetry" : "Aria-Local-Engine") + "\"}");
@@ -71,10 +73,11 @@ public class CoachService {
         return (geminiApiKey != null && !geminiApiKey.isBlank()) || (openaiApiKey != null && !openaiApiKey.isBlank());
     }
 
-    private String tryExternalLlm(String userMessage, Map<String, Object> dash) {
+    private String tryExternalLlm(AppUser user, String userMessage, Map<String, Object> dash) {
         if (!hasExternalKey()) return null;
-        String systemPrompt = "You are Aria, an elite IELTS Band 8+ coach helping Meet reach Band "
-                + dash.get("targetBand") + " before Jan 6, 2027 (" + dash.get("daysRemaining") + " days left). "
+        String systemPrompt = "You are Aria, an elite IELTS Band 8+ coach helping " + user.getFullName()
+                + " reach Band " + dash.get("targetBand") + " before " + user.getExamDate()
+                + " (" + dash.get("daysRemaining") + " days left). "
                 + "Live metrics: overall=" + dash.get("currentOverallBand")
                 + ", sections=" + dash.get("sectionBands")
                 + ", weakest=" + dash.get("weakestSection")
@@ -128,7 +131,7 @@ public class CoachService {
     }
 
     @SuppressWarnings("unchecked")
-    private String buildSmartCoachReply(String message, Map<String, Object> dash) {
+    private String buildSmartCoachReply(AppUser user, String message, Map<String, Object> dash) {
         String lower = message.toLowerCase(Locale.ROOT);
         long daysLeft = ((Number) dash.get("daysRemaining")).longValue();
         double overall = ((Number) dash.get("currentOverallBand")).doubleValue();
@@ -138,7 +141,6 @@ public class CoachService {
         String weakest = String.valueOf(dash.get("weakestSection"));
         Map<String, Double> bands = (Map<String, Double>) dash.get("sectionBands");
 
-        // If user pasted a long essay (> 70 words), auto-grade it directly in chat!
         int wordCount = message.trim().split("\\s+").length;
         if (wordCount >= 70 && (lower.contains("grade") || lower.contains("check") || lower.contains("essay") || wordCount >= 120)) {
             PracticeTest dummy = new PracticeTest();
@@ -159,7 +161,7 @@ public class CoachService {
 
         if (lower.contains("gap") || lower.contains("score") || lower.contains("ready") || lower.contains("band")) {
             if (totalAttempts == 0) {
-                return "**Band 8+ Readiness Audit (" + daysLeft + " days to Jan 6, 2027)**\n\n"
+                return "**Band " + target + "+ Readiness Audit for " + user.getFullName() + " (" + daysLeft + " days left)**\n\n"
                         + "You haven't logged a baseline attempt yet—let's fix that in the next 60 minutes!\n\n"
                         + "• **Target:** Band **" + target + "** (requires ~35/40 Listening, ~35/40 Reading, 7.5–8.0 Writing & Speaking)\n"
                         + "• **Recommended daily pace:** **" + dailyHrs + " hrs/day** split across timed drills + error review\n"
@@ -170,7 +172,7 @@ public class CoachService {
                     + "• Listening: **" + bands.get("LISTENING") + "** | Reading: **" + bands.get("READING") + "**\n"
                     + "• Writing: **" + bands.get("WRITING") + "** | Speaking: **" + bands.get("SPEAKING") + "**\n"
                     + "• **#1 Priority Section:** **" + weakest + "**\n\n"
-                    + "Focusing 40% of your **" + dailyHrs + " hrs/day** sprint on **" + weakest + "** gives the fastest overall band lift before Jan 6.";
+                    + "Focusing 40% of your **" + dailyHrs + " hrs/day** sprint on **" + weakest + "** gives the fastest overall band lift before **" + user.getExamDate() + "**.";
         }
 
         if (lower.contains("listen") || lower.contains("bbc") || lower.contains("audio")) {
@@ -207,21 +209,21 @@ public class CoachService {
                     + "• **Part 1:** 2–3 crisp sentences (avoid 1-word answers & memorized speeches).\n"
                     + "• **Part 2 (2 min):** Use the **1-minute prep** to jot 6 keywords covering Past → Core moment → Feeling → Why it mattered.\n"
                     + "• **Part 3:** Zoom out to society! Use hedging (*'It tends to vary depending on...'*, *'By and large...'*).\n"
-                    + "• Open **Practice → Speaking** on your iPhone, tap the mic button, and I'll track your **WPM, filler rate, and vocabulary diversity**.";
+                    + "• Open **Practice → Speaking** on your phone, tap the mic button, and I'll track your **WPM, filler rate, and vocabulary diversity**.";
         }
 
         if (lower.contains("plan") || lower.contains("today") || lower.contains("schedule") || lower.contains("hour") || lower.contains("study")) {
-            return "**Your Optimal Daily Sprint (" + dailyHrs + " hrs/day · " + daysLeft + " days to Jan 6)**\n\n"
+            return "**Your Optimal Daily Sprint (" + dailyHrs + " hrs/day · " + daysLeft + " days left)**\n\n"
                     + "• **Block 1 (90 min):** Fresh brain → **Full Reading** or **Timed Writing Task 2**\n"
                     + "• **Block 2 (60 min):** **2–3 BBC Listening sessions** (single-play test + error log)\n"
                     + "• **Block 3 (60 min):** **Writing Task 1 + Rubric revision** (rewrite weak sentences to Band 8)\n"
                     + "• **Block 4 (45 min):** **Speaking Part 1/2/3 mic drills** (aim for <2% filler words)\n"
                     + "• **Block 5 (45 min):** **Vocab SRS + Mistake Review** (biggest score multiplier!)\n"
-                    + "• **Rest rule:** 10-min break every 50 min. On **Jan 5**, do only light review + sleep 8 hrs.";
+                    + "• **Rest rule:** 10-min break every 50 min. The day before your exam, do only light review + sleep 8 hrs.";
         }
 
         return "**Aria — Your Band " + target + " Coach**\n\n"
-                + "You have **" + daysLeft + " days** until **January 6, 2027**, and **" + dash.get("planCompletedTasks") + "/" + dash.get("planTotalTasks") + "** sprint tasks completed.\n\n"
+                + "You have **" + daysLeft + " days** until **" + user.getExamDate() + "**, and **" + dash.get("planCompletedTasks") + "/" + dash.get("planTotalTasks") + "** sprint tasks completed.\n\n"
                 + "• Current weakest area: **" + weakest + "**\n"
                 + "• Daily target: **" + dailyHrs + " hrs/day**\n\n"
                 + "Ask me any of these:\n"

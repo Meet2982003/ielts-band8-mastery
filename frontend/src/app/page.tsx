@@ -37,7 +37,7 @@ export default function DashboardPage() {
       const d = await apiFetch<DashboardData>("/api/dashboard");
       setData(d);
     } catch {
-      setError("Could not connect to the Java backend API. Make sure Spring Boot is running on port 8080.");
+      setError("Connecting to server — if waking from free-tier sleep, wait ~45s and tap Retry.");
     } finally {
       setLoading(false);
     }

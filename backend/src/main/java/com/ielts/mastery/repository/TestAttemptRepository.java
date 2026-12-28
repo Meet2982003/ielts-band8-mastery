@@ -9,4 +9,6 @@ public interface TestAttemptRepository extends JpaRepository<TestAttempt, Long> 
     List<TestAttempt> findAllByOrderByCreatedAtDesc();
     List<TestAttempt> findTop10ByOrderByCreatedAtDesc();
     List<TestAttempt> findBySectionOrderByCreatedAtDesc(String section);
+    List<TestAttempt> findByUserIdOrderByCreatedAtDesc(Long userId);
+    List<TestAttempt> findByUserIdAndSectionOrderByCreatedAtDesc(Long userId, String section);
 }

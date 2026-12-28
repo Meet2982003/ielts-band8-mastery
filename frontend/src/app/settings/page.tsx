@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Smartphone, CheckCircle2, Server, Save } from "lucide-react";
+import { Smartphone, CheckCircle2, Server, Save, LogOut, UserCheck } from "lucide-react";
 import { apiFetch, UserProfile } from "@/lib/api";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function SettingsPage() {
+  const { user, logout, refreshUser } = useAuth();
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [health, setHealth] = useState<{ status: string; database: string; totalTests: number } | null>(null);
+  const [health, setHealth] = useState<{ status: string; database: string; totalTests: number; totalUsers?: number } | null>(null);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     apiFetch<UserProfile>("/api/settings").then(setProfile).catch(() => {});
-    apiFetch<{ status: string; database: string; totalTests: number }>("/api/health")
+    apiFetch<{ status: string; database: string; totalTests: number; totalUsers?: number }>("/api/health")
       .then(setHealth)
       .catch(() => {});
   }, []);
@@ -23,11 +25,7 @@ export default function SettingsPage() {
       method: "PUT",
       body: JSON.stringify(profile),
     });
-    try {
-      localStorage.setItem("ielts_daily_target_seconds", String(Math.round(profile.dailyHours * 3600)));
-    } catch {
-      // ignore
-    }
+    await refreshUser();
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -36,12 +34,42 @@ export default function SettingsPage() {
     <div className="space-y-5 max-w-2xl">
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-          Settings & Mobile Setup
+          Settings &amp; Mobile Setup
         </h1>
         <p className="text-sm text-muted mt-1">
-          Configure your Band target, exam date, and install as a native app on your iPhone 15 Pro Max.
+          Configure your Band target, exam date, account session, and install as a native app on your iPhone 15 Pro Max.
         </p>
       </div>
+
+      {/* Active Account Card */}
+      {user && (
+        <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+              <UserCheck className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-ink truncate">
+                {user.fullName || user.studentName}
+                <span className="ml-2 text-xs font-medium text-muted">
+                  @{user.username || "student"}
+                </span>
+              </div>
+              <div className="text-xs text-muted truncate">
+                {user.email} · Saved securely in PostgreSQL
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={logout}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold active:scale-95 transition shrink-0"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            Sign Out
+          </button>
+        </div>
+      )}
 
       {/* Backend Health Status */}
       <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-card flex items-center justify-between gap-3">
@@ -54,7 +82,9 @@ export default function SettingsPage() {
               Java Spring Boot + {health?.database || "PostgreSQL"}
             </div>
             <div className="text-xs text-muted">
-              {health ? `${health.totalTests} tests synced live` : "Checking connection…"}
+              {health
+                ? `${health.totalTests} tests synced live${health.totalUsers !== undefined ? ` · ${health.totalUsers} registered accounts` : ""}`
+                : "Checking connection…"}
             </div>
           </div>
         </div>

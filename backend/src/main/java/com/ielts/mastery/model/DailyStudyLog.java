@@ -10,13 +10,15 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "daily_study_logs")
+@Table(name = "user_daily_study_logs")
 public class DailyStudyLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    private Long userId;
+
+    @Column(nullable = false)
     private LocalDate studyDate;
 
     @Column(nullable = false)
@@ -29,6 +31,8 @@ public class DailyStudyLog {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
     public LocalDate getStudyDate() { return studyDate; }
     public void setStudyDate(LocalDate studyDate) { this.studyDate = studyDate; }
     public int getActiveSeconds() { return activeSeconds; }

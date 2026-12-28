@@ -7,6 +7,7 @@ import com.ielts.mastery.repository.*;
 import com.ielts.mastery.service.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,34 +23,49 @@ public class ApiController {
     private final TestAttemptRepository attemptRepo;
     private final StudyPlanTaskRepository taskRepo;
     private final VocabItemRepository vocabRepo;
+    private final UserVocabProgressRepository vocabProgressRepo;
     private final SavedWordRepository savedWordRepo;
     private final DailyStudyLogRepository dailyStudyRepo;
-    private final UserProfileRepository profileRepo;
+    private final AppUserRepository userRepo;
     private final DashboardService dashboardService;
     private final IeltsScoringService scoringService;
     private final CoachService coachService;
+    private final AuthService authService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public ApiController(PracticeTestRepository testRepo,
                          TestAttemptRepository attemptRepo,
                          StudyPlanTaskRepository taskRepo,
                          VocabItemRepository vocabRepo,
+                         UserVocabProgressRepository vocabProgressRepo,
                          SavedWordRepository savedWordRepo,
                          DailyStudyLogRepository dailyStudyRepo,
-                         UserProfileRepository profileRepo,
+                         AppUserRepository userRepo,
                          DashboardService dashboardService,
                          IeltsScoringService scoringService,
-                         CoachService coachService) {
+                         CoachService coachService,
+                         AuthService authService) {
         this.testRepo = testRepo;
         this.attemptRepo = attemptRepo;
         this.taskRepo = taskRepo;
         this.vocabRepo = vocabRepo;
+        this.vocabProgressRepo = vocabProgressRepo;
         this.savedWordRepo = savedWordRepo;
         this.dailyStudyRepo = dailyStudyRepo;
-        this.profileRepo = profileRepo;
+        this.userRepo = userRepo;
         this.dashboardService = dashboardService;
         this.scoringService = scoringService;
         this.coachService = coachService;
+        this.authService = authService;
+    }
+
+    private ResponseEntity<Map<String, Object>> unauthorized() {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("error", "Authentication required", "code", "UNAUTHORIZED"));
+    }
+
+    private Optional<AppUser> currentUser(String authHeader) {
+        return authService.resolveUser(authHeader);
     }
 
     @GetMapping("/health")
@@ -59,17 +75,74 @@ public class ApiController {
                 "service", "ielts-mastery-backend",
                 "database", "PostgreSQL",
                 "totalTests", testRepo.count(),
+                "totalUsers", userRepo.count(),
                 "timestamp", LocalDateTime.now().toString()
         );
     }
 
-    @GetMapping("/dashboard")
-    public Map<String, Object> dashboard() {
-        return dashboardService.buildDashboard();
+    // ==================== AUTH ENDPOINTS ====================
+
+    @PostMapping("/auth/register")
+    public ResponseEntity<?> register(@RequestBody Map<String, Object> body) {
+        try {
+            String fullName = body.get("fullName") != null ? String.valueOf(body.get("fullName")) : "";
+            String username = body.get("username") != null ? String.valueOf(body.get("username")) : "";
+            String email = body.get("email") != null ? String.valueOf(body.get("email")) : "";
+            String password = body.get("password") != null ? String.valueOf(body.get("password")) : "";
+            String examTrack = body.get("examTrack") != null ? String.valueOf(body.get("examTrack")) : "ACADEMIC";
+            Double targetBand = body.get("targetBand") instanceof Number n ? n.doubleValue() : 8.0;
+            Double dailyHours = body.get("dailyHours") instanceof Number n ? n.doubleValue() : 6.5;
+            String examDate = body.get("examDate") != null ? String.valueOf(body.get("examDate")) : "2027-01-06";
+
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(authService.register(fullName, username, email, password, examTrack, targetBand, dailyHours, examDate));
+        } catch (AuthService.AuthException ex) {
+            return ResponseEntity.status(ex.getStatus())
+                    .body(Map.of("error", ex.getMessage(), "code", ex.getCode()));
+        }
     }
+
+    @PostMapping("/auth/login")
+    public ResponseEntity<?> login(@RequestBody Map<String, Object> body) {
+        try {
+            String identifier = body.get("identifier") != null
+                    ? String.valueOf(body.get("identifier"))
+                    : (body.get("email") != null ? String.valueOf(body.get("email")) : "");
+            String password = body.get("password") != null ? String.valueOf(body.get("password")) : "";
+            return ResponseEntity.ok(authService.login(identifier, password));
+        } catch (AuthService.AuthException ex) {
+            return ResponseEntity.status(ex.getStatus())
+                    .body(Map.of("error", ex.getMessage(), "code", ex.getCode()));
+        }
+    }
+
+    @PostMapping("/auth/logout")
+    public Map<String, Object> logout(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        authService.logout(authHeader);
+        return Map.of("loggedOut", true);
+    }
+
+    @GetMapping("/auth/me")
+    public ResponseEntity<?> me(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        return ResponseEntity.ok(Map.of("user", authService.toPublicUser(userOpt.get())));
+    }
+
+    // ==================== DASHBOARD ====================
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<?> dashboard(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        return ResponseEntity.ok(dashboardService.buildDashboard(userOpt.get()));
+    }
+
+    // ==================== SHARED TEST CATALOG (per-user best score) ====================
 
     @GetMapping("/tests")
     public Map<String, Object> listTests(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
             @RequestParam(defaultValue = "") String section,
             @RequestParam(defaultValue = "") String difficulty,
             @RequestParam(defaultValue = "") String search,
@@ -82,11 +155,14 @@ public class ApiController {
                 PageRequest.of(page, Math.min(size, 200))
         );
 
-        List<TestAttempt> attempts = attemptRepo.findAllByOrderByCreatedAtDesc();
         Map<Long, TestAttempt> bestAttemptByTest = new HashMap<>();
-        for (TestAttempt a : attempts) {
-            bestAttemptByTest.merge(a.getTestId(), a,
-                    (existing, candidate) -> candidate.getEstimatedBand() > existing.getEstimatedBand() ? candidate : existing);
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isPresent()) {
+            List<TestAttempt> attempts = attemptRepo.findByUserIdOrderByCreatedAtDesc(userOpt.get().getId());
+            for (TestAttempt a : attempts) {
+                bestAttemptByTest.merge(a.getTestId(), a,
+                        (existing, candidate) -> candidate.getEstimatedBand() > existing.getEstimatedBand() ? candidate : existing);
+            }
         }
 
         List<Map<String, Object>> items = new ArrayList<>();
@@ -163,8 +239,13 @@ public class ApiController {
     }
 
     @PostMapping("/tests/{id}/submit")
-    @SuppressWarnings("unchecked")
-    public ResponseEntity<Map<String, Object>> submitTest(@PathVariable Long id, @RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> submitTest(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                        @PathVariable Long id,
+                                        @RequestBody Map<String, Object> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        AppUser user = userOpt.get();
+
         Optional<PracticeTest> opt = testRepo.findById(id);
         if (opt.isEmpty()) return ResponseEntity.notFound().build();
 
@@ -182,6 +263,7 @@ public class ApiController {
         Map<String, Object> grading = scoringService.gradeSubmission(test, answers, submittedText, durationSeconds);
 
         TestAttempt attempt = new TestAttempt();
+        attempt.setUserId(user.getId());
         attempt.setTestId(test.getId());
         attempt.setTestSlug(test.getSlug());
         attempt.setTestTitle(test.getTitle());
@@ -198,8 +280,7 @@ public class ApiController {
         }
         attemptRepo.save(attempt);
 
-        // Auto-complete any matching study plan task
-        List<StudyPlanTask> linkedTasks = taskRepo.findByRecommendedTestSlug(test.getSlug());
+        List<StudyPlanTask> linkedTasks = taskRepo.findByUserIdAndRecommendedTestSlug(user.getId(), test.getSlug());
         for (StudyPlanTask task : linkedTasks) {
             if (!task.isCompleted()) {
                 task.setCompleted(true);
@@ -208,18 +289,16 @@ public class ApiController {
             }
         }
 
-        // Update streak
-        UserProfile profile = dashboardService.getOrCreateProfile();
         LocalDate today = LocalDate.now();
-        if (profile.getLastActiveDate() == null || !profile.getLastActiveDate().equals(today)) {
-            if (profile.getLastActiveDate() != null && profile.getLastActiveDate().equals(today.minusDays(1))) {
-                profile.setStreakDays(profile.getStreakDays() + 1);
+        if (user.getLastActiveDate() == null || !user.getLastActiveDate().equals(today)) {
+            if (user.getLastActiveDate() != null && user.getLastActiveDate().equals(today.minusDays(1))) {
+                user.setStreakDays(user.getStreakDays() + 1);
             } else {
-                profile.setStreakDays(Math.max(1, profile.getStreakDays()));
+                user.setStreakDays(Math.max(1, user.getStreakDays()));
             }
-            profile.setLastActiveDate(today);
-            profile.setUpdatedAt(LocalDateTime.now());
-            profileRepo.save(profile);
+            user.setLastActiveDate(today);
+            user.setUpdatedAt(LocalDateTime.now());
+            userRepo.save(user);
         }
 
         Map<String, Object> response = new LinkedHashMap<>();
@@ -230,13 +309,20 @@ public class ApiController {
     }
 
     @GetMapping("/attempts")
-    public List<TestAttempt> getAttempts() {
-        return attemptRepo.findAllByOrderByCreatedAtDesc();
+    public ResponseEntity<?> getAttempts(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        return ResponseEntity.ok(attemptRepo.findByUserIdOrderByCreatedAtDesc(userOpt.get().getId()));
     }
 
+    // ==================== STUDY PLAN ====================
+
     @GetMapping("/study-plan")
-    public Map<String, Object> getStudyPlan() {
-        List<StudyPlanTask> all = taskRepo.findAllByOrderByDayNumberAscIdAsc();
+    public ResponseEntity<?> getStudyPlan(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+
+        List<StudyPlanTask> all = taskRepo.findByUserIdOrderByDayNumberAscIdAsc(userOpt.get().getId());
         Map<Integer, List<StudyPlanTask>> byDay = new LinkedHashMap<>();
         for (StudyPlanTask t : all) {
             byDay.computeIfAbsent(t.getDayNumber(), k -> new ArrayList<>()).add(t);
@@ -256,55 +342,137 @@ public class ApiController {
             day.put("tasks", tasks);
             days.add(day);
         }
-        return Map.of("days", days, "totalTasks", all.size(),
-                "completedTasks", all.stream().filter(StudyPlanTask::isCompleted).count());
+        return ResponseEntity.ok(Map.of(
+                "days", days,
+                "totalTasks", all.size(),
+                "completedTasks", all.stream().filter(StudyPlanTask::isCompleted).count()
+        ));
     }
 
     @PatchMapping("/study-plan/tasks/{id}/toggle")
-    public ResponseEntity<StudyPlanTask> toggleTask(@PathVariable Long id) {
+    public ResponseEntity<?> toggleTask(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                        @PathVariable Long id) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        Long uid = userOpt.get().getId();
+
         return taskRepo.findById(id).map(task -> {
+            if (!Objects.equals(task.getUserId(), uid)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Forbidden"));
+            }
             task.setCompleted(!task.isCompleted());
             task.setCompletedAt(task.isCompleted() ? LocalDateTime.now() : null);
             return ResponseEntity.ok(taskRepo.save(task));
         }).orElse(ResponseEntity.notFound().build());
     }
 
+    // ==================== COACH ARIA ====================
+
     @GetMapping("/coach/messages")
-    public List<CoachMessage> getCoachMessages() {
-        return coachService.getHistory();
+    public ResponseEntity<?> getCoachMessages(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        return ResponseEntity.ok(coachService.getHistory(userOpt.get()));
     }
 
     @PostMapping("/coach/chat")
-    public ResponseEntity<Map<String, Object>> chatCoach(@RequestBody Map<String, String> body) {
+    public ResponseEntity<?> chatCoach(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                       @RequestBody Map<String, String> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
         String msg = body.getOrDefault("message", "").trim();
         if (msg.isEmpty()) return ResponseEntity.badRequest().body(Map.of("error", "Message cannot be empty"));
-        return ResponseEntity.ok(coachService.handleUserMessage(msg));
+        return ResponseEntity.ok(coachService.handleUserMessage(userOpt.get(), msg));
     }
 
+    // ==================== VOCABULARY (per-user mastery) ====================
+
     @GetMapping("/vocabulary")
-    public List<VocabItem> getVocabulary(@RequestParam(defaultValue = "") String topic) {
-        if (topic.isBlank() || topic.equalsIgnoreCase("ALL")) {
-            return vocabRepo.findAllByOrderByMasteryLevelAscIdAsc();
+    public ResponseEntity<?> getVocabulary(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                           @RequestParam(defaultValue = "") String topic) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        Long uid = userOpt.get().getId();
+
+        List<VocabItem> baseItems = (topic.isBlank() || topic.equalsIgnoreCase("ALL"))
+                ? vocabRepo.findAllByOrderByMasteryLevelAscIdAsc()
+                : vocabRepo.findByTopicOrderByMasteryLevelAscIdAsc(topic);
+
+        Map<Long, UserVocabProgress> progressMap = new HashMap<>();
+        for (UserVocabProgress p : vocabProgressRepo.findByUserId(uid)) {
+            progressMap.put(p.getVocabItemId(), p);
         }
-        return vocabRepo.findByTopicOrderByMasteryLevelAscIdAsc(topic);
+
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (VocabItem item : baseItems) {
+            UserVocabProgress p = progressMap.get(item.getId());
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("id", item.getId());
+            m.put("word", item.getWord());
+            m.put("phonetic", item.getPhonetic());
+            m.put("partOfSpeech", item.getPartOfSpeech());
+            m.put("definition", item.getDefinition());
+            m.put("collocation", item.getCollocation());
+            m.put("exampleSentence", item.getExampleSentence());
+            m.put("bandLevel", item.getBandLevel());
+            m.put("topic", item.getTopic());
+            m.put("masteryLevel", p != null ? p.getMasteryLevel() : 0);
+            m.put("reviewCount", p != null ? p.getReviewCount() : 0);
+            out.add(m);
+        }
+        out.sort(Comparator.comparingInt((Map<String, Object> m) -> (Integer) m.get("masteryLevel"))
+                .thenComparingLong(m -> ((Number) m.get("id")).longValue()));
+        return ResponseEntity.ok(out);
     }
 
     @PostMapping("/vocabulary/{id}/review")
-    public ResponseEntity<VocabItem> reviewVocab(@PathVariable Long id, @RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> reviewVocab(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                         @PathVariable Long id,
+                                         @RequestBody Map<String, Object> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        Long uid = userOpt.get().getId();
+
         return vocabRepo.findById(id).map(item -> {
             boolean knewIt = Boolean.TRUE.equals(body.get("knewIt"));
-            int nextLevel = knewIt ? Math.min(5, item.getMasteryLevel() + 1) : Math.max(0, item.getMasteryLevel() - 1);
-            item.setMasteryLevel(nextLevel);
-            item.setReviewCount(item.getReviewCount() + 1);
-            item.setNextReviewAt(LocalDateTime.now().plusHours(knewIt ? (long) Math.pow(2, nextLevel) * 6 : 2));
-            return ResponseEntity.ok(vocabRepo.save(item));
+            UserVocabProgress p = vocabProgressRepo.findByUserIdAndVocabItemId(uid, item.getId())
+                    .orElseGet(() -> {
+                        UserVocabProgress np = new UserVocabProgress();
+                        np.setUserId(uid);
+                        np.setVocabItemId(item.getId());
+                        return np;
+                    });
+            int nextLevel = knewIt ? Math.min(5, p.getMasteryLevel() + 1) : Math.max(0, p.getMasteryLevel() - 1);
+            p.setMasteryLevel(nextLevel);
+            p.setReviewCount(p.getReviewCount() + 1);
+            p.setNextReviewAt(LocalDateTime.now().plusHours(knewIt ? (long) Math.pow(2, nextLevel) * 6 : 2));
+            vocabProgressRepo.save(p);
+
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("id", item.getId());
+            m.put("word", item.getWord());
+            m.put("phonetic", item.getPhonetic());
+            m.put("partOfSpeech", item.getPartOfSpeech());
+            m.put("definition", item.getDefinition());
+            m.put("collocation", item.getCollocation());
+            m.put("exampleSentence", item.getExampleSentence());
+            m.put("bandLevel", item.getBandLevel());
+            m.put("topic", item.getTopic());
+            m.put("masteryLevel", p.getMasteryLevel());
+            m.put("reviewCount", p.getReviewCount());
+            return ResponseEntity.ok(m);
         }).orElse(ResponseEntity.notFound().build());
     }
 
+    // ==================== SAVED WORDS (per-user) ====================
+
     @GetMapping("/saved-words")
-    public List<Map<String, Object>> getSavedWords() {
+    public ResponseEntity<?> getSavedWords(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+
         List<Map<String, Object>> out = new ArrayList<>();
-        for (SavedWord s : savedWordRepo.findAllByOrderByCreatedAtDesc()) {
+        for (SavedWord s : savedWordRepo.findByUserIdOrderByCreatedAtDesc(userOpt.get().getId())) {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("id", s.getId());
             m.put("word", s.getWord());
@@ -326,16 +494,22 @@ public class ApiController {
             m.put("synonyms", syns);
             out.add(m);
         }
-        return out;
+        return ResponseEntity.ok(out);
     }
 
     @PostMapping("/saved-words")
-    public ResponseEntity<Map<String, Object>> saveWord(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> saveWord(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                      @RequestBody Map<String, Object> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        Long uid = userOpt.get().getId();
+
         String word = body.get("word") != null ? String.valueOf(body.get("word")).trim().toLowerCase(Locale.ROOT) : "";
         if (word.isEmpty()) {
             return ResponseEntity.badRequest().body(Map.of("error", "Word is required"));
         }
-        SavedWord s = savedWordRepo.findByWordIgnoreCase(word).orElseGet(SavedWord::new);
+        SavedWord s = savedWordRepo.findByUserIdAndWordIgnoreCase(uid, word).orElseGet(SavedWord::new);
+        s.setUserId(uid);
         s.setWord(word);
         s.setPhonetic(body.get("phonetic") != null ? String.valueOf(body.get("phonetic")) : "");
         s.setPartOfSpeech(body.get("partOfSpeech") != null ? String.valueOf(body.get("partOfSpeech")) : "");
@@ -363,8 +537,12 @@ public class ApiController {
     }
 
     @DeleteMapping("/saved-words/{word}")
-    public ResponseEntity<Map<String, Object>> deleteSavedWord(@PathVariable String word) {
-        Optional<SavedWord> opt = savedWordRepo.findByWordIgnoreCase(word.trim());
+    public ResponseEntity<?> deleteSavedWord(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                             @PathVariable String word) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+
+        Optional<SavedWord> opt = savedWordRepo.findByUserIdAndWordIgnoreCase(userOpt.get().getId(), word.trim());
         if (opt.isPresent()) {
             savedWordRepo.delete(opt.get());
             return ResponseEntity.ok(Map.of("deleted", true, "word", word.trim().toLowerCase(Locale.ROOT)));
@@ -372,69 +550,100 @@ public class ApiController {
         return ResponseEntity.ok(Map.of("deleted", false, "word", word.trim().toLowerCase(Locale.ROOT)));
     }
 
+    // ==================== DAILY ACTIVE STUDY TIMER (per-user) ====================
+
     @GetMapping("/daily-study")
-    public Map<String, Object> getDailyStudy() {
-        UserProfile profile = dashboardService.getOrCreateProfile();
+    public ResponseEntity<?> getDailyStudy(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        AppUser user = userOpt.get();
+
         LocalDate today = LocalDate.now();
-        int targetSeconds = (int) Math.round(Math.max(1.0, profile.getDailyHours()) * 3600);
-        DailyStudyLog log = dailyStudyRepo.findByStudyDate(today).orElseGet(() -> {
+        int targetSeconds = (int) Math.round(Math.max(1.0, user.getDailyHours()) * 3600);
+        DailyStudyLog log = dailyStudyRepo.findByUserIdAndStudyDate(user.getId(), today).orElseGet(() -> {
             DailyStudyLog d = new DailyStudyLog();
+            d.setUserId(user.getId());
             d.setStudyDate(today);
             d.setActiveSeconds(0);
             d.setTargetSeconds(targetSeconds);
             return d;
         });
-        boolean completed = log.getActiveSeconds() >= targetSeconds;
-        return Map.of(
-                "date", today.toString(),
-                "activeSeconds", log.getActiveSeconds(),
-                "targetSeconds", targetSeconds,
-                "remainingSeconds", Math.max(0, targetSeconds - log.getActiveSeconds()),
-                "completed", completed
-        );
-    }
-
-    @PostMapping("/daily-study")
-    public Map<String, Object> syncDailyStudy(@RequestBody Map<String, Object> body) {
-        UserProfile profile = dashboardService.getOrCreateProfile();
-        LocalDate today = LocalDate.now();
-        int targetSeconds = (int) Math.round(Math.max(1.0, profile.getDailyHours()) * 3600);
-        int incoming = body.get("activeSeconds") instanceof Number n ? Math.max(0, n.intValue()) : 0;
-
-        DailyStudyLog log = dailyStudyRepo.findByStudyDate(today).orElseGet(() -> {
-            DailyStudyLog d = new DailyStudyLog();
-            d.setStudyDate(today);
-            return d;
-        });
-        // Keep the highest elapsed seconds so multi-device sync never drops progress
-        log.setActiveSeconds(Math.max(log.getActiveSeconds(), incoming));
-        log.setTargetSeconds(targetSeconds);
-        log.setUpdatedAt(LocalDateTime.now());
-        dailyStudyRepo.save(log);
-
-        return Map.of(
+        return ResponseEntity.ok(Map.of(
                 "date", today.toString(),
                 "activeSeconds", log.getActiveSeconds(),
                 "targetSeconds", targetSeconds,
                 "remainingSeconds", Math.max(0, targetSeconds - log.getActiveSeconds()),
                 "completed", log.getActiveSeconds() >= targetSeconds
-        );
+        ));
     }
 
+    @PostMapping("/daily-study")
+    public ResponseEntity<?> syncDailyStudy(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                            @RequestBody Map<String, Object> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        AppUser user = userOpt.get();
+
+        LocalDate today = LocalDate.now();
+        int targetSeconds = (int) Math.round(Math.max(1.0, user.getDailyHours()) * 3600);
+        int incoming = body.get("activeSeconds") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+
+        DailyStudyLog log = dailyStudyRepo.findByUserIdAndStudyDate(user.getId(), today).orElseGet(() -> {
+            DailyStudyLog d = new DailyStudyLog();
+            d.setUserId(user.getId());
+            d.setStudyDate(today);
+            return d;
+        });
+        log.setActiveSeconds(Math.max(log.getActiveSeconds(), incoming));
+        log.setTargetSeconds(targetSeconds);
+        log.setUpdatedAt(LocalDateTime.now());
+        dailyStudyRepo.save(log);
+
+        return ResponseEntity.ok(Map.of(
+                "date", today.toString(),
+                "activeSeconds", log.getActiveSeconds(),
+                "targetSeconds", targetSeconds,
+                "remainingSeconds", Math.max(0, targetSeconds - log.getActiveSeconds()),
+                "completed", log.getActiveSeconds() >= targetSeconds
+        ));
+    }
+
+    // ==================== SETTINGS (per-user) ====================
+
     @GetMapping("/settings")
-    public UserProfile getSettings() {
-        return dashboardService.getOrCreateProfile();
+    public ResponseEntity<?> getSettings(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        return ResponseEntity.ok(authService.toPublicUser(userOpt.get()));
     }
 
     @PutMapping("/settings")
-    public UserProfile updateSettings(@RequestBody Map<String, Object> body) {
-        UserProfile p = dashboardService.getOrCreateProfile();
-        if (body.get("studentName") != null) p.setStudentName(String.valueOf(body.get("studentName")).trim());
-        if (body.get("targetBand") instanceof Number n) p.setTargetBand(Math.max(5.0, Math.min(9.0, n.doubleValue())));
-        if (body.get("dailyHours") instanceof Number n) p.setDailyHours(Math.max(1.0, Math.min(12.0, n.doubleValue())));
-        if (body.get("examDate") != null) p.setExamDate(LocalDate.parse(String.valueOf(body.get("examDate"))));
-        if (body.get("examTrack") != null) p.setExamTrack(String.valueOf(body.get("examTrack")).toUpperCase(Locale.ROOT));
-        p.setUpdatedAt(LocalDateTime.now());
-        return profileRepo.save(p);
+    public ResponseEntity<?> updateSettings(@RequestHeader(value = "Authorization", required = false) String authHeader,
+                                            @RequestBody Map<String, Object> body) {
+        Optional<AppUser> userOpt = currentUser(authHeader);
+        if (userOpt.isEmpty()) return unauthorized();
+        AppUser user = userOpt.get();
+
+        if (body.get("studentName") != null || body.get("fullName") != null) {
+            String nextName = body.get("fullName") != null
+                    ? String.valueOf(body.get("fullName")).trim()
+                    : String.valueOf(body.get("studentName")).trim();
+            if (nextName.length() >= 2) user.setFullName(nextName);
+        }
+        if (body.get("targetBand") instanceof Number n) user.setTargetBand(Math.max(5.0, Math.min(9.0, n.doubleValue())));
+        if (body.get("dailyHours") instanceof Number n) user.setDailyHours(Math.max(1.0, Math.min(12.0, n.doubleValue())));
+        if (body.get("examDate") != null) {
+            try {
+                user.setExamDate(LocalDate.parse(String.valueOf(body.get("examDate"))));
+            } catch (Exception ignored) {
+            }
+        }
+        if (body.get("examTrack") != null) {
+            String t = String.valueOf(body.get("examTrack")).toUpperCase(Locale.ROOT);
+            user.setExamTrack(t.startsWith("GEN") ? "GENERAL" : "ACADEMIC");
+        }
+        user.setUpdatedAt(LocalDateTime.now());
+        userRepo.save(user);
+        return ResponseEntity.ok(authService.toPublicUser(user));
     }
 }

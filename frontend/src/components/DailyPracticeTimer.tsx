@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, CheckCircle2, Clock } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { useAuth } from "@/components/AuthProvider";
 
 const IDLE_TIMEOUT_MS = 90_000; // Pause automatically after 90s of no interaction
-const DEFAULT_TARGET_SECONDS = 6.5 * 3600; // 6.5 hrs default Band 8+ sprint target
+const DEFAULT_TARGET_SECONDS = 6.5 * 3600;
 
 function todayKey() {
   const d = new Date();
@@ -32,13 +33,14 @@ function formatShortHM(totalSecs: number) {
 }
 
 export default function DailyPracticeTimer() {
+  const { user } = useAuth();
   const [dateKey, setDateKey] = useState(todayKey);
   const [activeSeconds, setActiveSeconds] = useState(0);
   const [targetSeconds, setTargetSeconds] = useState(DEFAULT_TARGET_SECONDS);
   const [manualPaused, setManualPaused] = useState(false);
   const [isIdle, setIsIdle] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [hydrated, setHydrated] = useState(false);
+  const [loadedUserId, setLoadedUserId] = useState<number | null>(null);
 
   const lastActivityRef = useRef(Date.now());
   const activeSecondsRef = useRef(0);
@@ -62,67 +64,41 @@ export default function DailyPracticeTimer() {
     dateKeyRef.current = dateKey;
   }, [dateKey]);
 
-  // Initial load: instant localStorage + background PostgreSQL sync
+  // Load strictly from PostgreSQL per authenticated user (ZERO localStorage!)
   useEffect(() => {
-    const today = todayKey();
-    setDateKey(today);
-    const storageKey = `ielts_daily_practice_${today}`;
-    let localSecs = 0;
-
-    try {
-      const saved = Number(localStorage.getItem(storageKey) || "0");
-      if (!Number.isNaN(saved) && saved > 0) {
-        localSecs = saved;
-        setActiveSeconds(saved);
-        activeSecondsRef.current = saved;
-      }
-      const savedTarget = Number(localStorage.getItem("ielts_daily_target_seconds") || "0");
-      if (!Number.isNaN(savedTarget) && savedTarget >= 3600) {
-        setTargetSeconds(savedTarget);
-      }
-    } catch {
-      // ignore
+    if (!user?.id) {
+      setActiveSeconds(0);
+      activeSecondsRef.current = 0;
+      setLoadedUserId(null);
+      return;
     }
-    setHydrated(true);
 
-    // Pull authoritative daily target & synced elapsed seconds from backend (if live)
+    const userTarget = Math.round(Math.max(1, user.dailyHours || 6.5) * 3600);
+    setTargetSeconds(userTarget);
+    setActiveSeconds(0);
+    activeSecondsRef.current = 0;
+    setDateKey(todayKey());
+
+    let cancelled = false;
     apiFetch<{ activeSeconds: number; targetSeconds: number }>("/api/daily-study")
       .then((res) => {
+        if (cancelled) return;
         if (res.targetSeconds && res.targetSeconds >= 3600) {
           setTargetSeconds(res.targetSeconds);
-          try {
-            localStorage.setItem("ielts_daily_target_seconds", String(res.targetSeconds));
-          } catch {
-            // ignore
-          }
         }
-        if (res.activeSeconds > localSecs) {
-          setActiveSeconds(res.activeSeconds);
-          activeSecondsRef.current = res.activeSeconds;
-          try {
-            localStorage.setItem(storageKey, String(res.activeSeconds));
-          } catch {
-            // ignore
-          }
-        }
+        const secs = Math.max(0, res.activeSeconds || 0);
+        setActiveSeconds(secs);
+        activeSecondsRef.current = secs;
+        setLoadedUserId(user.id);
       })
       .catch(() => {
-        // Fallback: try reading dailyHours from /api/settings if /api/daily-study isn't deployed yet
-        apiFetch<{ dailyHours?: number }>("/api/settings")
-          .then((s) => {
-            if (s.dailyHours && s.dailyHours >= 1) {
-              const t = Math.round(s.dailyHours * 3600);
-              setTargetSeconds(t);
-              try {
-                localStorage.setItem("ielts_daily_target_seconds", String(t));
-              } catch {
-                // ignore
-              }
-            }
-          })
-          .catch(() => {});
+        if (!cancelled) setLoadedUserId(user.id);
       });
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, user?.dailyHours]);
 
   // Track real user activity + tab visibility + window focus
   useEffect(() => {
@@ -164,12 +140,19 @@ export default function DailyPracticeTimer() {
     };
   }, []);
 
-  // Main 1-second timer tick — ONLY counts while visible, focused, not manually paused & not idle!
+  // Main 1-second timer tick — ONLY counts while visible, focused, active & authenticated
   useEffect(() => {
-    if (!hydrated) return;
+    if (!user?.id || loadedUserId !== user.id) return;
+
+    const syncToDb = (secs: number) => {
+      if (secs <= 0) return;
+      apiFetch("/api/daily-study", {
+        method: "POST",
+        body: JSON.stringify({ activeSeconds: secs }),
+      }).catch(() => {});
+    };
 
     const tick = setInterval(() => {
-      // Handle midnight rollover cleanly
       const currentToday = todayKey();
       if (currentToday !== dateKeyRef.current) {
         setDateKey(currentToday);
@@ -188,34 +171,20 @@ export default function DailyPracticeTimer() {
         activeSecondsRef.current = next;
         setActiveSeconds(next);
 
-        // Save locally every 5 seconds
-        if (next % 5 === 0) {
-          try {
-            localStorage.setItem(`ielts_daily_practice_${currentToday}`, String(next));
-          } catch {
-            // ignore
-          }
-        }
-
-        // Sync to PostgreSQL every 30 seconds (silent fallback if offline/sleeping)
-        if (next % 30 === 0) {
-          apiFetch("/api/daily-study", {
-            method: "POST",
-            body: JSON.stringify({ activeSeconds: next }),
-          }).catch(() => {});
+        if (next % 15 === 0) {
+          syncToDb(next);
         }
       }
     }, 1000);
 
-    // Flush save when user leaves or refreshes
     const flushSave = () => {
-      try {
-        localStorage.setItem(
-          `ielts_daily_practice_${dateKeyRef.current}`,
-          String(activeSecondsRef.current)
+      if (activeSecondsRef.current > 0) {
+        navigator.sendBeacon?.(
+          "/api/backend/api/daily-study",
+          new Blob([JSON.stringify({ activeSeconds: activeSecondsRef.current })], {
+            type: "application/json",
+          })
         );
-      } catch {
-        // ignore
       }
     };
     window.addEventListener("pagehide", flushSave);
@@ -223,9 +192,9 @@ export default function DailyPracticeTimer() {
     return () => {
       clearInterval(tick);
       window.removeEventListener("pagehide", flushSave);
-      flushSave();
+      syncToDb(activeSecondsRef.current);
     };
-  }, [hydrated]);
+  }, [user?.id, loadedUserId]);
 
   const completed = activeSeconds >= targetSeconds;
   const remaining = Math.max(0, targetSeconds - activeSeconds);
@@ -247,7 +216,6 @@ export default function DailyPracticeTimer() {
 
   return (
     <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-      {/* Compact Status & Live Countdown Pill (works cleanly on iPhone 15 Pro Max AND desktop!) */}
       <div
         className={`flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs transition ${
           completed
@@ -283,7 +251,6 @@ export default function DailyPracticeTimer() {
         </div>
       </div>
 
-      {/* Desktop Mini Progress Bar */}
       <div className="hidden xl:flex flex-col gap-0.5 w-28 shrink-0">
         <div className="flex justify-between text-[10px] font-bold text-muted tabular-nums">
           <span>{formatShortHM(activeSeconds)} done</span>
@@ -299,7 +266,6 @@ export default function DailyPracticeTimer() {
         </div>
       </div>
 
-      {/* Pause / Resume Toggle */}
       <button
         type="button"
         onClick={() => {
@@ -318,7 +284,6 @@ export default function DailyPracticeTimer() {
         )}
       </button>
 
-      {/* Subtle goal badge on desktop */}
       <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-semibold text-muted shrink-0 whitespace-nowrap">
         <Clock className="w-3.5 h-3.5" /> {targetHoursLabel}h goal
       </span>

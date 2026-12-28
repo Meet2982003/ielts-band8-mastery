@@ -3,6 +3,9 @@ export type SectionType = "LISTENING" | "READING" | "WRITING" | "SPEAKING" | "FU
 export interface UserProfile {
   id: number;
   studentName: string;
+  fullName?: string;
+  username?: string;
+  email?: string;
   targetBand: number;
   examDate: string;
   examTrack: string;
@@ -159,14 +162,24 @@ export interface DashboardData {
   vocabTotal: number;
 }
 
-export const API_BASE =
-  typeof window !== "undefined"
-    ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
-    : process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+export const API_BASE = "/api/backend";
+
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+
+  constructor(status: number, message: string, code?: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+  }
+}
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       ...(init?.headers || {}),
@@ -174,7 +187,19 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     cache: "no-store",
   });
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${path}`);
+    let message = `API ${res.status}: ${path}`;
+    let code: string | undefined;
+    try {
+      const payload = (await res.json()) as { error?: string; code?: string };
+      if (payload?.error) message = payload.error;
+      if (payload?.code) code = payload.code;
+    } catch {
+      // keep default message
+    }
+    if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth/")) {
+      window.dispatchEvent(new CustomEvent("ielts:unauthorized"));
+    }
+    throw new ApiError(res.status, message, code);
   }
   return res.json();
 }

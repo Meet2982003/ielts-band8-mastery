@@ -8,4 +8,5 @@ import java.util.Optional;
 
 public interface DailyStudyLogRepository extends JpaRepository<DailyStudyLog, Long> {
     Optional<DailyStudyLog> findByStudyDate(LocalDate studyDate);
+    Optional<DailyStudyLog> findByUserIdAndStudyDate(Long userId, LocalDate studyDate);
 }
