@@ -71,14 +71,23 @@ public class DataSeeder {
                 }
                 String tags = node.path("tags").asText("");
                 if (existingSlugs.contains(slug)) {
-                    // Upgrade existing BBC rows in-place when verified ad-free questions ship
-                    if (tags.contains("verified-ad-free")) {
+                    // Upgrade existing BBC/mock rows in-place when verified ad-free or 40-Q official papers ship
+                    boolean needsUpgradeCheck = tags.contains("verified-ad-free")
+                            || tags.contains("exam-40q")
+                            || tags.contains("exam-10q-part");
+                    if (needsUpgradeCheck) {
                         testRepo.findBySlug(slug).ifPresent(existing -> {
                             String oldTags = existing.getTags() != null ? existing.getTags() : "";
-                            if (!oldTags.contains("verified-ad-free")) {
+                            boolean missingTag = (tags.contains("verified-ad-free") && !oldTags.contains("verified-ad-free"))
+                                    || (tags.contains("exam-40q") && !oldTags.contains("exam-40q"))
+                                    || (tags.contains("exam-10q-part") && !oldTags.contains("exam-10q-part"));
+                            if (missingTag) {
                                 existing.setTitle(node.path("title").asText());
                                 existing.setDescription(node.path("description").asText(""));
                                 existing.setTotalQuestions(node.path("totalQuestions").asInt(existing.getTotalQuestions()));
+                                if (!node.path("audioUrl").isMissingNode() && !node.path("audioUrl").isNull()) {
+                                    existing.setAudioUrl(node.path("audioUrl").asText());
+                                }
                                 if (!node.path("audioDurationSeconds").isMissingNode() && !node.path("audioDurationSeconds").isNull()) {
                                     existing.setAudioDurationSeconds(node.path("audioDurationSeconds").asInt());
                                 }

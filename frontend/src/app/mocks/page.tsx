@@ -63,9 +63,16 @@ export default function MocksPage() {
               className="group rounded-2xl bg-white border border-slate-200/80 p-5 shadow-card hover:border-brand/50 transition active:scale-[0.985] flex flex-col"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">
-                  <Timer className="w-3.5 h-3.5" /> {m.durationMinutes} min
-                </span>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">
+                    <Timer className="w-3.5 h-3.5" /> {m.durationMinutes} min
+                  </span>
+                  {String(m.tags || "").includes("exam-40q") && (
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-lg bg-brand text-white">
+                      40L + 40R Official
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-center gap-1.5">
                   {m.attempted && m.bestBand != null && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">

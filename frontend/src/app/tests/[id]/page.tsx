@@ -81,6 +81,8 @@ export default function TestRunnerPage() {
   // Mobile/UX tabs
   const [readingTab, setReadingTab] = useState<"passage" | "questions">("passage");
   const [mockTab, setMockTab] = useState<"LISTENING" | "READING" | "WRITING" | "SPEAKING">("LISTENING");
+  const [activePartIdx, setActivePartIdx] = useState(0);
+  const [activePassageIdx, setActivePassageIdx] = useState(0);
   const [showModel, setShowModel] = useState(false);
   const [showHints, setShowHints] = useState(false);
 
@@ -246,13 +248,17 @@ export default function TestRunnerPage() {
   const lowTime = secondsLeft < 300;
   const urgentTime = secondsLeft < 60;
 
-  const renderQuestionList = (questions: QuestionItem[]) => (
+  const renderQuestionList = (questions: QuestionItem[], offset = 0) => (
     <div className="space-y-4">
       {questions.map((q, idx) => (
-        <div key={q.id} className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm">
+        <div
+          key={q.id}
+          id={`q-${q.id}`}
+          className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm scroll-mt-36"
+        >
           <div className="flex items-start gap-2.5">
-            <span className="h-6 w-6 rounded-lg bg-brand-soft text-brand text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
-              {idx + 1}
+            <span className="h-6 min-w-[24px] px-1.5 rounded-lg bg-brand-soft text-brand text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+              {q.number ?? offset + idx + 1}
             </span>
             <p className="text-sm font-semibold text-ink leading-snug">{q.prompt}</p>
           </div>
@@ -294,6 +300,197 @@ export default function TestRunnerPage() {
       ))}
     </div>
   );
+
+  const listeningParts = test.section === "FULL_MOCK" ? (c.listeningParts || []) : (c.parts || []);
+  const readingPassages = test.section === "FULL_MOCK" ? (c.readingPassages || []) : (c.passages || []);
+
+  const renderQuestionNavigator = (questions: QuestionItem[], onJumpPart?: (q: QuestionItem) => void) => {
+    const answeredCount = questions.filter((q) => (answers[q.id] || "").trim().length > 0).length;
+    return (
+      <div className="rounded-2xl bg-white border border-slate-200/80 p-3.5 shadow-sm space-y-2.5">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-extrabold text-ink">Question Navigator</span>
+          <span className="font-bold text-brand tabular-nums">
+            {answeredCount} / {questions.length} answered
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {questions.map((q, idx) => {
+            const done = (answers[q.id] || "").trim().length > 0;
+            return (
+              <button
+                key={q.id}
+                type="button"
+                onClick={() => {
+                  onJumpPart?.(q);
+                  setTimeout(() => {
+                    document.getElementById(`q-${q.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }, 60);
+                }}
+                className={`h-7 min-w-[28px] px-1.5 rounded-lg text-[11px] font-bold tabular-nums border transition active:scale-95 ${
+                  done
+                    ? "bg-brand text-white border-brand"
+                    : "bg-slate-50 text-slate-600 border-slate-200 hover:border-brand/50"
+                }`}
+              >
+                {q.number ?? idx + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  const renderMultiPartListening = (parts: NonNullable<typeof c.parts>) => {
+    const safeIdx = Math.min(activePartIdx, parts.length - 1);
+    const active = parts[safeIdx];
+    const allQs = parts.flatMap((p) => p.questions || []);
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {parts.map((part, idx) => {
+            const partDone = (part.questions || []).filter((q) => (answers[q.id] || "").trim().length > 0).length;
+            const selected = idx === safeIdx;
+            return (
+              <button
+                key={part.partNumber}
+                type="button"
+                onClick={() => setActivePartIdx(idx)}
+                className={`rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
+                  selected
+                    ? "bg-brand text-white border-brand shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-brand/40"
+                }`}
+              >
+                <div className="text-[11px] font-extrabold">Part {part.partNumber}</div>
+                <div className={`text-[10px] tabular-nums ${selected ? "text-indigo-100" : "text-muted"}`}>
+                  Q{part.questionRange} · {partDone}/{part.questions.length}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <AudioPlayer
+          key={active.audioUrl}
+          src={active.audioUrl}
+          fallbackSrc={active.audioRemoteUrl}
+          title={`Part ${active.partNumber}: ${active.title}`}
+          source={active.audioSource || "BBC 6 Minute English (Ad-Free)"}
+          accent={active.audioAccent || "British English (RP)"}
+          initialDuration={active.audioDurationSeconds}
+        />
+
+        {active.contextSummary && (
+          <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">
+              Part {active.partNumber} Context · Questions {active.questionRange}
+            </div>
+            <p className="text-sm text-slate-700 leading-relaxed">{active.contextSummary}</p>
+          </div>
+        )}
+
+        {renderQuestionList(active.questions || [])}
+
+        {renderQuestionNavigator(allQs, (q) => {
+          const pIdx = parts.findIndex((p) => (p.questions || []).some((pq) => pq.id === q.id));
+          if (pIdx >= 0) setActivePartIdx(pIdx);
+        })}
+      </div>
+    );
+  };
+
+  const renderMultiPassageReading = (passages: NonNullable<typeof c.passages>) => {
+    const safeIdx = Math.min(activePassageIdx, passages.length - 1);
+    const active = passages[safeIdx];
+    const allQs = passages.flatMap((p) => p.questions || []);
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-3 gap-2">
+          {passages.map((p, idx) => {
+            const pDone = (p.questions || []).filter((q) => (answers[q.id] || "").trim().length > 0).length;
+            const selected = idx === safeIdx;
+            return (
+              <button
+                key={p.passageNumber}
+                type="button"
+                onClick={() => setActivePassageIdx(idx)}
+                className={`rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
+                  selected
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-emerald-300"
+                }`}
+              >
+                <div className="text-[11px] font-extrabold">Passage {p.passageNumber}</div>
+                <div className={`text-[10px] tabular-nums ${selected ? "text-emerald-100" : "text-muted"}`}>
+                  Q{p.questionRange} · {pDone}/{p.questions.length}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-200/70 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setReadingTab("passage")}
+            className={`py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+              readingTab === "passage" ? "bg-white text-ink shadow-sm" : "text-slate-600"
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" /> Passage {active.passageNumber}
+          </button>
+          <button
+            type="button"
+            onClick={() => setReadingTab("questions")}
+            className={`py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+              readingTab === "questions" ? "bg-white text-ink shadow-sm" : "text-slate-600"
+            }`}
+          >
+            <HelpCircle className="w-3.5 h-3.5" /> Q{active.questionRange}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <article
+            className={`lg:col-span-6 rounded-2xl bg-white border border-slate-200 p-5 shadow-card space-y-4 ${
+              readingTab === "questions" ? "hidden lg:block" : "block"
+            }`}
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              Academic Passage {active.passageNumber} · Questions {active.questionRange}
+            </div>
+            <h2 className="text-xl font-extrabold text-ink leading-tight">
+              {active.passageTitle}
+            </h2>
+            <div className="space-y-4 text-[15px] leading-[1.75] text-slate-700">
+              {(active.paragraphs || []).map((p, i) => (
+                <p key={i}>
+                  <span className="inline-block text-[10px] font-bold text-slate-400 mr-2 align-top mt-1">
+                    P{i + 1}
+                  </span>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </article>
+
+          <div className={`lg:col-span-6 space-y-4 ${readingTab === "passage" ? "hidden lg:block" : "block"}`}>
+            {renderQuestionList(active.questions || [])}
+          </div>
+        </div>
+
+        {renderQuestionNavigator(allQs, (q) => {
+          const pIdx = passages.findIndex((p) => (p.questions || []).some((pq) => pq.id === q.id));
+          if (pIdx >= 0) {
+            setActivePassageIdx(pIdx);
+            setReadingTab("questions");
+          }
+        })}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -500,6 +697,9 @@ export default function TestRunnerPage() {
 
       {/* Active Runner Content */}
       {!result && test.section === "LISTENING" && (
+        listeningParts.length > 0 ? (
+          renderMultiPartListening(listeningParts)
+        ) : (
         <div className="space-y-4">
           {test.audioUrl && (
             <AudioPlayer
@@ -548,9 +748,13 @@ export default function TestRunnerPage() {
             />
           </div>
         </div>
+        )
       )}
 
       {!result && test.section === "READING" && (
+        readingPassages.length > 0 ? (
+          renderMultiPassageReading(readingPassages)
+        ) : (
         <div className="space-y-4">
           {/* Mobile Passage / Questions switch */}
           <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-200/70 lg:hidden">
@@ -608,6 +812,7 @@ export default function TestRunnerPage() {
             </div>
           </div>
         </div>
+        )
       )}
 
       {!result && test.section === "WRITING" && (
@@ -779,6 +984,9 @@ export default function TestRunnerPage() {
           </div>
 
           {mockTab === "LISTENING" && (
+            listeningParts.length > 0 ? (
+              renderMultiPartListening(listeningParts)
+            ) : (
             <div className="space-y-4">
               {test.audioUrl && (
                 <AudioPlayer
@@ -792,9 +1000,13 @@ export default function TestRunnerPage() {
               )}
               {renderQuestionList((c.questions || []).filter((q) => q.section === "LISTENING"))}
             </div>
+            )
           )}
 
           {mockTab === "READING" && (
+            readingPassages.length > 0 ? (
+              renderMultiPassageReading(readingPassages)
+            ) : (
             <div className="space-y-4">
               <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
                 <h2 className="font-extrabold text-lg text-ink">{c.passageTitle}</h2>
@@ -806,6 +1018,7 @@ export default function TestRunnerPage() {
               </div>
               {renderQuestionList((c.questions || []).filter((q) => q.section === "READING"))}
             </div>
+            )
           )}
 
           {mockTab === "WRITING" && (

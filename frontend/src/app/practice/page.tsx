@@ -20,7 +20,7 @@ import {
 
 const SECTIONS = [
   { key: "ALL", label: "All" },
-  { key: "LISTENING", label: "Listening (100)" },
+  { key: "LISTENING", label: "Listening" },
   { key: "READING", label: "Reading" },
   { key: "WRITING", label: "Writing" },
   { key: "SPEAKING", label: "Speaking" },
@@ -65,7 +65,13 @@ function PracticeContent() {
           `/api/tests?${params.toString()}`,
           { signal: controller.signal }
         );
-        setItems(data.items);
+        setItems(
+          [...data.items].sort((a, b) => {
+            const a40 = String(a.tags || "").includes("exam-40q") ? 0 : 1;
+            const b40 = String(b.tags || "").includes("exam-40q") ? 0 : 1;
+            return a40 - b40;
+          })
+        );
         setTotalItems(data.totalItems);
       } catch {
         // ignore abort
@@ -191,11 +197,18 @@ function PracticeContent() {
                 className="group flex flex-col rounded-2xl bg-white border border-slate-200/80 p-4 shadow-card hover:border-brand/45 transition active:scale-[0.985]"
               >
                 <div className="flex items-start justify-between gap-2 mb-2.5">
-                  <span
-                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg ${meta.bg} ${meta.text}`}
-                  >
-                    {meta.label}
-                  </span>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span
+                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg ${meta.bg} ${meta.text}`}
+                    >
+                      {meta.label}
+                    </span>
+                    {String(t.tags || "").includes("exam-40q") && (
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-lg bg-brand text-white">
+                        {t.section === "FULL_MOCK" ? "80 Qs Official" : "40 Qs Paper"}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex items-center gap-1.5">
                     {t.attempted && t.bestBand != null && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">

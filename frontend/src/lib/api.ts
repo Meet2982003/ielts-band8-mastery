@@ -37,6 +37,7 @@ export interface PracticeTestSummary {
 export interface QuestionItem {
   id: string;
   section?: string;
+  number?: number;
   type: "MCQ" | "TFNG" | "FILL_BLANK" | string;
   prompt: string;
   options?: string[];
@@ -44,8 +45,36 @@ export interface QuestionItem {
   explanation?: string;
 }
 
+export interface ListeningPartItem {
+  partNumber: number;
+  title: string;
+  audioUrl: string;
+  audioRemoteUrl?: string | null;
+  audioDurationSeconds?: number | null;
+  audioSource?: string | null;
+  audioAccent?: string | null;
+  contextSummary?: string;
+  vocabularyWatchlist?: string[];
+  questionRange?: string;
+  questions: QuestionItem[];
+}
+
+export interface ReadingPassageItem {
+  passageNumber: number;
+  passageTitle: string;
+  paragraphs: string[];
+  questionRange?: string;
+  questions: QuestionItem[];
+}
+
 export interface PracticeTestFull extends PracticeTestSummary {
   content: {
+    isFullPaper?: boolean;
+    paperFormat?: string;
+    parts?: ListeningPartItem[];
+    passages?: ReadingPassageItem[];
+    listeningParts?: ListeningPartItem[];
+    readingPassages?: ReadingPassageItem[];
     audioNote?: string;
     sourceUrl?: string;
     contextSummary?: string;

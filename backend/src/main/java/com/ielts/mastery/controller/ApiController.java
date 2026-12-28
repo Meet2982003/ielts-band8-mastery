@@ -165,7 +165,7 @@ public class ApiController {
                 section.toUpperCase(Locale.ROOT).equals("ALL") ? "" : section.toUpperCase(Locale.ROOT),
                 difficulty.toUpperCase(Locale.ROOT).equals("ALL") ? "" : difficulty.toUpperCase(Locale.ROOT),
                 search.trim(),
-                PageRequest.of(page, Math.min(size, 200))
+                PageRequest.of(page, Math.min(size, 500))
         );
 
         Map<Long, TestAttempt> bestAttemptByTest = new HashMap<>();
