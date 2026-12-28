@@ -60,12 +60,38 @@ public class DataSeeder {
     private void seedTests() throws Exception {
         Set<String> existingSlugs = testRepo.findAllSlugs();
         List<PracticeTest> toInsert = new ArrayList<>();
+        int upgraded = 0;
 
         try (InputStream is = new ClassPathResource("seed/tests.json").getInputStream()) {
             JsonNode array = objectMapper.readTree(is);
             for (JsonNode node : array) {
                 String slug = node.path("slug").asText();
-                if (slug.isBlank() || existingSlugs.contains(slug)) {
+                if (slug.isBlank()) {
+                    continue;
+                }
+                String tags = node.path("tags").asText("");
+                if (existingSlugs.contains(slug)) {
+                    // Upgrade existing BBC rows in-place when verified ad-free questions ship
+                    if (tags.contains("verified-ad-free")) {
+                        testRepo.findBySlug(slug).ifPresent(existing -> {
+                            String oldTags = existing.getTags() != null ? existing.getTags() : "";
+                            if (!oldTags.contains("verified-ad-free")) {
+                                existing.setTitle(node.path("title").asText());
+                                existing.setDescription(node.path("description").asText(""));
+                                existing.setTotalQuestions(node.path("totalQuestions").asInt(existing.getTotalQuestions()));
+                                if (!node.path("audioDurationSeconds").isMissingNode() && !node.path("audioDurationSeconds").isNull()) {
+                                    existing.setAudioDurationSeconds(node.path("audioDurationSeconds").asInt());
+                                }
+                                existing.setTags(tags);
+                                try {
+                                    existing.setContentJson(objectMapper.writeValueAsString(node.path("content")));
+                                    testRepo.save(existing);
+                                } catch (Exception ignored) {
+                                }
+                            }
+                        });
+                        upgraded++;
+                    }
                     continue;
                 }
                 PracticeTest t = new PracticeTest();
@@ -103,7 +129,7 @@ public class DataSeeder {
             testRepo.saveAll(toInsert);
             log.info("Synced {} new IELTS practice tests into PostgreSQL (total: {}).", toInsert.size(), testRepo.count());
         } else {
-            log.info("Practice test catalog already up to date ({} tests).", existingSlugs.size());
+            log.info("Practice test catalog already up to date ({} tests, {} verified checks).", existingSlugs.size(), upgraded);
         }
     }
 

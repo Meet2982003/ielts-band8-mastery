@@ -8,105 +8,103 @@
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "Do you prefer to get a present you've asked for, or a surprise? Find out why a surprise gift might not be the best idea and learn some useful vocabulary. Becca and Phil talk about giving and receiving gifts for…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Becca) on gift psychology, Harvard wedding-gift research, and experiences vs material presents. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_01.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvfnw7.mp3",
-    "audioDurationSeconds": 400,
+    "audioDurationSeconds": 379,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,gist-main-idea",
+    "tags": "bbc,audio,offline-ready,gist-main-idea,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pvfs6d",
-      "contextSummary": "Do you prefer to get a present you've asked for, or a surprise?  Find out why a surprise gift might not be the best idea and learn some useful vocabulary.",
+      "contextSummary": "Presenters Phil and Becca discuss research by Francesca Gino (Harvard Business School) about why gift givers and recipients often disagree about surprise presents vs wish lists, and why experiences strengthen bonds better than objects.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Gist & Main Idea. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "prefer",
-        "present",
-        "surprise",
-        "giving"
+        "recipient",
+        "unsolicited",
+        "wish list",
+        "bond",
+        "material gift",
+        "wrap"
       ],
       "questions": [
         {
           "id": "l1_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"What makes a good gift?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "What does Phil say about how his preference for Christmas gifts has changed since childhood?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "He used to make a list, but now he prefers a surprise.",
+            "He used to dislike surprises and still insists on a list.",
+            "He now asks only for practical items like socks.",
+            "He stopped exchanging Christmas gifts completely."
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "He used to make a list, but now he prefers a surprise.",
+          "explanation": "Phil says: \"When I was a kid, I used to put everything on a list... but now, I'd much rather have a surprise.\""
         },
         {
           "id": "l1_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "According to researchers mentioned by Becca, what are the TWO main goals of buying gifts?",
           "options": [
-            "Do you prefer to get a present you've asked for, or a surprise?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "To make the recipient happy and to strengthen our relationship with them",
+            "To save money during holidays and to avoid shopping stress",
+            "To show off wealth and to follow social media trends",
+            "To encourage people to buy physical objects instead of tickets"
           ],
-          "answer": "Do you prefer to get a present you've asked for, or a surprise?",
-          "explanation": "The episode introduces its central issue right away: \"Do you prefer to get a present you've asked for, or a surprise?\"."
+          "answer": "To make the recipient happy and to strengthen our relationship with them",
+          "explanation": "Becca states researchers found two goals: making the person happy and strengthening our relationship with them."
         },
         {
           "id": "l1_q3",
-          "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "type": "TFNG",
+          "prompt": "Francesca Gino's wedding-gift study found that gift givers correctly guessed recipients preferred surprise presents over wish-list gifts.",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "FALSE",
+          "explanation": "Recipients strongly preferred gifts from their wish list, while givers wrongly assumed unsolicited (surprise) gifts would seem more thoughtful."
         },
         {
           "id": "l1_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"What makes a good gift?\", which accent profile are you training on in this clip?",
+          "prompt": "Why did Francesca Gino say experiential gifts (such as concert tickets) are more effective than material objects?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "They lead to a stronger bond and improvement in relationship strength.",
+            "They are always cheaper and easier to wrap in paper.",
+            "They last physically longer than household items.",
+            "Most shoppers find them simpler to choose quickly."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "They lead to a stronger bond and improvement in relationship strength.",
+          "explanation": "Gino explains experiences \"lead to a stronger bond or a stronger improvement in the relationship strength as compared to material gifts.\""
         },
         {
           "id": "l1_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"pr___\" from this episode's topic (hint: 6 letters, related to \"What makes a good gift?\").",
-          "answer": "prefer",
+          "prompt": "Complete the vocabulary definition from the dialogue: A gift that has NOT been asked for is described as ___________. (1 word)",
+          "answer": "unsolicited",
           "acceptedAnswers": [
-            "prefer",
-            "prefers",
-            "prefer"
+            "unsolicited"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"prefer\"."
+          "explanation": "Becca explains: \"If something is unsolicited, it hasn't been asked for.\""
         },
         {
           "id": "l1_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "type": "TFNG",
+          "prompt": "According to the quiz answer at the end, people generally prefer receiving a physical object like socks over an experience like concert tickets.",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "FALSE",
+          "explanation": "The quiz answer is FALSE — Phil and Becca confirm people prefer to receive experiences as gifts."
         }
       ],
       "notesPrompt": "While listening to \"What makes a good gift?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -114,112 +112,111 @@
   },
   {
     "slug": "listening-bbc-02",
-    "title": "BBC Listening 02: How to enjoy winter",
+    "title": "BBC Listening 02: How can we enjoy winter?",
     "section": "LISTENING",
     "category": "BBC Audio · Paraphrase Detection",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "What is your favourite season? Do you prefer it when it's hot, cold, dry or wet? Or perhaps you don't have a winter season where you live! Many people in the UK find the winter months hard, as they don't get as…",
+    "description": "Ad-free BBC 6 Minute English episode (Beth & Neil) on seasonal mood, vitamin D, Norway's winter mindset, and psychologist Kari Leibowitz's advice. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_02.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ptq316.mp3",
-    "audioDurationSeconds": 411,
+    "audioDurationSeconds": 389,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,paraphrase-detection",
+    "tags": "bbc,audio,offline-ready,paraphrase-detection,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0ptq39n",
-      "contextSummary": "What is your favourite season?  Do you prefer it when it's hot, cold, dry or wet?",
+      "contextSummary": "Beth and Neil discuss Seasonal Affective Disorder (SAD), vitamin D from sunlight, and insights from health psychologist Kari Leibowitz (author of \"How to Winter\") about embracing winter rather than toughing it out.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Paraphrase Detection. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "winter",
-        "favourite",
-        "season",
-        "prefer"
+        "reformed",
+        "-centric",
+        "limiting",
+        "tough it out",
+        "productive",
+        "fallacy"
       ],
       "questions": [
         {
           "id": "l2_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"How to enjoy winter\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "Which season does Neil prefer, and what is he trying to do?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "He prefers summer, but he is trying to like winter more.",
+            "He prefers winter because he loves dark, wet weather.",
+            "He dislikes both summer and winter equally.",
+            "He prefers winter only because of hot chocolate."
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "He prefers summer, but he is trying to like winter more.",
+          "explanation": "Neil says he prefers summer (warm and sunny), while noting \"I'm trying to like winter more.\""
         },
         {
           "id": "l2_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "Why do countries far from the equator often have lower vitamin D levels in winter?",
           "options": [
-            "What is your favourite season?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "They have shorter days and get less exposure to sunlight.",
+            "People spend more time taking vitamin D tablets indoors.",
+            "Cold air destroys vitamin D already stored in the body.",
+            "Food in northern countries lacks all essential minerals."
           ],
-          "answer": "What is your favourite season?",
-          "explanation": "The episode introduces its central issue right away: \"What is your favourite season?\"."
+          "answer": "They have shorter days and get less exposure to sunlight.",
+          "explanation": "Beth notes countries far from the equator get shorter days in winter, meaning less sunlight and therefore less vitamin D."
         },
         {
           "id": "l2_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "What does health psychologist Kari Leibowitz call herself because she used to hate winter?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "A reformed winter hater",
+            "A seasonal optimist",
+            "A summer-centric tourist",
+            "A winter hibernation expert"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "A reformed winter hater",
+          "explanation": "Kari Leibowitz says: \"I actually call myself a reformed winter hater. I grew up in a really summer-centric beach town.\""
         },
         {
           "id": "l2_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"How to enjoy winter\", which accent profile are you training on in this clip?",
+          "prompt": "According to Kari's observations in Norway, how do people there embrace winter?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "They do winter activities like skiing and cosy things like sitting by a fire.",
+            "They refuse to change their summer schedules or slow down.",
+            "They travel south to beach towns every December.",
+            "They avoid outdoor sports completely until spring."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "They do winter activities like skiing and cosy things like sitting by a fire.",
+          "explanation": "Beth explains people in Norway embrace winter with skiing as well as cosy indoor habits like sitting around a fire and eating by candlelight."
         },
         {
           "id": "l2_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"wi___\" from this episode's topic (hint: 6 letters, related to \"How to enjoy winter\").",
-          "answer": "winter",
+          "prompt": "Complete the exact term from the episode: Kari thinks believing we should stay equally productive all year round is a bit of a ___________. (1 word)",
+          "answer": "fallacy",
           "acceptedAnswers": [
-            "winter",
-            "winters",
-            "winter"
+            "fallacy"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"winter\"."
+          "explanation": "A fallacy is defined as a belief many people think is true, but is actually incorrect."
         },
         {
           "id": "l2_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "type": "TFNG",
+          "prompt": "The episode confirms it is TRUE that vitamin D is good for our bones, teeth, and muscles.",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "TRUE",
+          "explanation": "At the end of the episode, Beth confirms Neil's answer: TRUE — vitamin D helps keep bones, teeth, and muscles healthy."
         }
       ],
       "notesPrompt": "While listening to \"How to enjoy winter\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -227,112 +224,113 @@
   },
   {
     "slug": "listening-bbc-03",
-    "title": "BBC Listening 03: The future of Vietnam’s coffee",
+    "title": "BBC Listening 03: Will Vietnamese coffee beat climate change?",
     "section": "LISTENING",
     "category": "BBC Audio · Speaker Attitude",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "How many coffees have you had today? We do of course love a cup of tea in the UK, but many of us also like to drink coffee... in fact, some of us actually prefer it! But do you know where the coffee you drink i…",
+    "description": "Ad-free BBC 6 Minute English episode (Georgie & Neil) on Vietnam's coffee economy, Robusta vs Arabica beans, and climate impacts on farmers. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_03.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0psghlz.mp3",
-    "audioDurationSeconds": 400,
+    "audioDurationSeconds": 379,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,speaker-attitude",
+    "tags": "bbc,audio,offline-ready,speaker-attitude,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0psgn8p",
-      "contextSummary": "How many coffees have you had today?  We do of course love a cup of tea in the UK, but many of us also like to drink coffee...",
+      "contextSummary": "Georgie and Neil talk about how many people work in Vietnam's coffee industry, why Vietnam exports Robusta while Brazil exports Arabica, and journalist Sen Nguyen's conversations with southern Vietnamese farmers.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Speaker Attitude. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "future",
-        "vietnams",
-        "coffee",
-        "coffees"
+        "function",
+        "fess up",
+        "busted",
+        "erratic",
+        "unbearable",
+        "frame of mind"
       ],
       "questions": [
         {
           "id": "l3_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"The future of Vietnam’s coffee\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "How many cups of coffee do BOTH Neil and Georgie say they typically need each day?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Two cups a day (sometimes three for Georgie)",
+            "One cup only in the evening",
+            "Five cups every morning before work",
+            "None — they both drink tea only"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Two cups a day (sometimes three for Georgie)",
+          "explanation": "Neil says \"I need two cups a day\" and Georgie agrees: \"Me too, two cups a day, sometimes three if I really need it.\""
         },
         {
           "id": "l3_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "How does Vietnam's main coffee bean differ from Brazil's main coffee bean?",
           "options": [
-            "How many coffees have you had today?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Brazil produces sweeter Arabica beans, while Vietnam is famous for Robusta beans.",
+            "Vietnam produces Arabica while Brazil produces only instant coffee.",
+            "Both countries grow identical Arabica beans at high altitude.",
+            "Vietnam imports all its beans from the United Kingdom."
           ],
-          "answer": "How many coffees have you had today?",
-          "explanation": "The episode introduces its central issue right away: \"How many coffees have you had today?\"."
+          "answer": "Brazil produces sweeter Arabica beans, while Vietnam is famous for Robusta beans.",
+          "explanation": "Georgie states Brazil produces Arabica (sweeter, less bitter) whereas Vietnam is famous for Robusta coffee beans."
         },
         {
           "id": "l3_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "How many cups of coffee had BBC journalist Sen Nguyen already drunk when interviewed by Mariko Oi?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "Three cups",
+            "One cup",
+            "Six cups",
+            "None"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "Three cups",
+          "explanation": "Sen laughs and replies: \"Busted! This is my third one today.\""
         },
         {
           "id": "l3_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"The future of Vietnam’s coffee\", which accent profile are you training on in this clip?",
+          "prompt": "According to Sen Nguyen, how do coffee farmers in southern Vietnam describe the changing climate?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "They describe weather patterns as more erratic and the heat as unbearable.",
+            "They frequently lecture about global climate change statistics.",
+            "They say rainfall has become completely stable and predictable.",
+            "They prefer hotter temperatures because Arabica grows faster."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "They describe weather patterns as more erratic and the heat as unbearable.",
+          "explanation": "Sen explains farmers don't often use the phrase \"climate change\" — instead they say weather patterns are more erratic and the heat is unbearable."
         },
         {
           "id": "l3_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"fu___\" from this episode's topic (hint: 6 letters, related to \"The future of Vietnam’s coffee\").",
-          "answer": "future",
+          "prompt": "Fill in the quiz answer: Approximately how many million people in Vietnam are estimated to work in the coffee industry? (Write number, e.g. 2.5)",
+          "answer": "2.5",
           "acceptedAnswers": [
-            "future",
-            "futures",
-            "future"
+            "2.5",
+            "2.5 million"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"future\"."
+          "explanation": "Georgie reveals Neil's guess of 1 million was wrong — the correct answer is C: 2.5 million people."
         },
         {
           "id": "l3_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "What does the informal phrase \"fess up\" mean as explained in the episode?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "To admit or confess something",
+            "To drink coffee very quickly",
+            "To cancel a farming order",
+            "To avoid answering a question"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "To admit or confess something",
+          "explanation": "Georgie explains: \"Fess up is an informal way to ask someone to admit or confess something.\""
         }
       ],
       "notesPrompt": "While listening to \"The future of Vietnam’s coffee\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -340,112 +338,112 @@
   },
   {
     "slug": "listening-bbc-04",
-    "title": "BBC Listening 04: Is ignoring someone ever OK?",
+    "title": "BBC Listening 04: Is ignoring someone ever OK? (Ghosting)",
     "section": "LISTENING",
     "category": "BBC Audio · Distractor Trap Focus",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "Imagine the situation… you go on a first date with someone and everything seems like it went quite well. You say you'll see each other again and you send a message trying to arrange a second date. But there's n…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Becca) on the psychology of ghosting, listener Steph's story, and researcher Gili Freedman's findings. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_04.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pr6j7k.mp3",
-    "audioDurationSeconds": 373,
+    "audioDurationSeconds": 371,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,distractor-trap-focus",
+    "tags": "bbc,audio,offline-ready,distractor-trap-focus,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pr6jv8",
-      "contextSummary": "Imagine the situation… you go on a first date with someone and everything seems like it went quite well.  You say you'll see each other again and you send a message trying to arrange a second date.",
+      "contextSummary": "Phil and Becca define ghosting, share a listener's experience of being suddenly ignored by friends, explore why people ghost to avoid conflict, and reveal survey data from the Thriving Center of Psychology.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Distractor Trap Focus. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "ignoring",
-        "someone",
-        "imagine",
-        "situation"
+        "ghosting",
+        "exposed",
+        "put it down to",
+        "sticks with you",
+        "lash out",
+        "in someone's path"
       ],
       "questions": [
         {
           "id": "l4_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Is ignoring someone ever OK?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "How do Becca and Phil define \"ghosting\"?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Ignoring someone and stopping communication without telling them why",
+            "Forgetting to charge a mobile phone during a weekend trip",
+            "Sending long apology messages after an argument",
+            "Accidentally replying to the wrong contact on an app"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Ignoring someone and stopping communication without telling them why",
+          "explanation": "Becca defines ghosting as ignoring someone and stopping communication without telling them or explaining why."
         },
         {
           "id": "l4_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "What happened to listener Steph in the BBC Radio 4 clip?",
           "options": [
-            "Imagine the situation… you go on a first date with someone and everything seems like it went quite well.",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "A couple who had helped her settle into a new country suddenly stopped talking to her.",
+            "Her boss cancelled her contract with one week's notice.",
+            "She ignored her family messages for several months.",
+            "She won a scholarship and moved away without telling friends."
           ],
-          "answer": "Imagine the situation… you go on a first date with someone and everything seems like it went quite well.",
-          "explanation": "The episode introduces its central issue right away: \"Imagine the situation… you go on a first date with someone and everything seems like it went quite well.\"."
+          "answer": "A couple who had helped her settle into a new country suddenly stopped talking to her.",
+          "explanation": "Steph says a couple she knew well who helped her settle into a new country suddenly stopped talking to her, leaving her feeling exposed."
         },
         {
           "id": "l4_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "According to researcher Gili Freedman, why might some people feel ghosting is \"safer\"?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "They worry the other person might lash out emotionally or physically during a conflict.",
+            "They want to make the other person angry quickly.",
+            "Apps automatically delete chats after two days.",
+            "Direct rejection is legally banned in most countries."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "They worry the other person might lash out emotionally or physically during a conflict.",
+          "explanation": "Gili explains if someone fears a person will lash out emotionally or physically, keeping distance can feel like the safer option."
         },
         {
           "id": "l4_q4",
-          "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Is ignoring someone ever OK?\", which accent profile are you training on in this clip?",
+          "type": "TFNG",
+          "prompt": "Gili Freedman's research found that people generally recover more quickly from being ghosted than from being directly rejected.",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "FALSE",
+          "explanation": "Gili states the opposite: people recover more quickly from being directly rejected than from being ghosted — ghosting's effects linger."
         },
         {
           "id": "l4_q5",
-          "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"ig___\" from this episode's topic (hint: 8 letters, related to \"Is ignoring someone ever OK?\").",
-          "answer": "ignoring",
-          "acceptedAnswers": [
-            "ignoring",
-            "ignorings",
-            "ignoring"
+          "type": "MCQ",
+          "prompt": "What was the correct quiz answer about when people are MOST likely to be ghosted in dating (according to the survey of 1,000 people)?",
+          "options": [
+            "Before the first date (25% of people experienced it then)",
+            "After dating for two years",
+            "Only after the wedding invitation is sent",
+            "Strictly after the fifth date"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"ignoring\"."
+          "answer": "Before the first date (25% of people experienced it then)",
+          "explanation": "Becca corrects Phil: \"Wrong! Actually 25% of people have experienced ghosting before the first date has even begun.\""
         },
         {
           "id": "l4_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
-          "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+          "type": "FILL_BLANK",
+          "prompt": "Complete the idiom from Steph's story: If a memory continues to affect you emotionally long afterwards, it \"___________ with you\". (1 word)",
+          "answer": "sticks",
+          "acceptedAnswers": [
+            "sticks",
+            "stick"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "explanation": "Steph says the situation \"sticks with me\" — meaning she remembers it well and it still upsets her."
         }
       ],
       "notesPrompt": "While listening to \"Is ignoring someone ever OK?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -453,112 +451,113 @@
   },
   {
     "slug": "listening-bbc-05",
-    "title": "BBC Listening 05: Is Gen Z getting less intelligent?",
+    "title": "BBC Listening 05: Is Gen Z getting less intelligent? (PISA Scores)",
     "section": "LISTENING",
     "category": "BBC Audio · Academic Vocabulary in Context",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "When was the last time you read a physical book? For older generations, school was full of textbooks and workbooks, but for younger generations these have been replaced with laptops and tablets. But is this tec…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Georgie) examining falling PISA test scores since 2012, COVID disruptions, screens vs Singapore, and Jade Bowler's view. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_05.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ppzxv4.mp3",
-    "audioDurationSeconds": 402,
+    "audioDurationSeconds": 399,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,academic-vocabulary-in-context",
+    "tags": "bbc,audio,offline-ready,academic-vocabulary-in-context,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0ppzy2r",
-      "contextSummary": "When was the last time you read a physical book?  For older generations, school was full of textbooks and workbooks, but for younger generations these have been replaced with laptops and tablets.",
+      "contextSummary": "Phil and Georgie analyse international PISA test scores of 15-year-olds, discussing University of Cambridge researcher Amy Orben, PISA head Andreas Schleicher, Singapore's high scores, and social media scrolling.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Academic Vocabulary in Context. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "getting",
-        "intelligent",
-        "physical",
-        "generations"
+        "disruption",
+        "the elephant in the room",
+        "deteriorating",
+        "steep drop",
+        "blanket ban",
+        "scroll"
       ],
       "questions": [
         {
           "id": "l5_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Is Gen Z getting less intelligent?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "How often do 15-year-olds take the international PISA tests, and in which three subjects?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Every three years, in reading, maths, and science",
+            "Every year, in history, geography, and art",
+            "Every five years, in writing, music, and PE",
+            "Once a decade, in computer coding only"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Every three years, in reading, maths, and science",
+          "explanation": "Phil says every three years 15-year-olds take tests in reading, maths, and science across 30 long-running countries."
         },
         {
           "id": "l5_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "What does Andreas Schleicher (head of PISA) call \"the elephant in the room\"?",
           "options": [
-            "When was the last time you read a physical book?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Technology itself",
+            "School building sizes",
+            "Teacher salaries in Europe",
+            "Long summer holidays"
           ],
-          "answer": "When was the last time you read a physical book?",
-          "explanation": "The episode introduces its central issue right away: \"When was the last time you read a physical book?\"."
+          "answer": "Technology itself",
+          "explanation": "Andreas says: \"The elephant in the room is technology itself\" — pointing to a steep drop specifically in reading."
         },
         {
           "id": "l5_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "Which country is mentioned as challenging the idea that classroom technology always lowers test scores?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "Singapore — students score highest while using tech in class more than almost anyone else.",
+            "Brazil — students banned all laptops in 2010.",
+            "Norway — students stopped taking reading exams.",
+            "Australia — students study exclusively outdoors."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "Singapore — students score highest while using tech in class more than almost anyone else.",
+          "explanation": "Phil notes Singapore has some of the best test scores in all subjects while also reporting some of the highest classroom tech use."
         },
         {
           "id": "l5_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Is Gen Z getting less intelligent?\", which accent profile are you training on in this clip?",
+          "prompt": "Why does education creator Jade Bowler question a \"blanket ban\" on technology in schools?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "Students can still go home and scroll on their phones for hours without limits.",
+            "Phones are needed to check cafeteria menus during lunch.",
+            "Parents refuse to allow paper textbooks inside homes.",
+            "Laptops automatically raise reading scores overnight."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "Students can still go home and scroll on their phones for hours without limits.",
+          "explanation": "Jade warns even with a blanket ban at school, teenagers come home and could scroll on their phone for eight hours."
         },
         {
           "id": "l5_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"ge___\" from this episode's topic (hint: 7 letters, related to \"Is Gen Z getting less intelligent?\").",
-          "answer": "getting",
+          "prompt": "Fill in the quiz answer: Roughly how many 15-year-olds around the world take the PISA assessment? (Write number, e.g. 750,000)",
+          "answer": "750,000",
           "acceptedAnswers": [
-            "getting",
-            "gettings",
-            "getting"
+            "750,000",
+            "750000",
+            "750 thousand"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"getting\"."
+          "explanation": "Phil reveals Georgie's guess of 500,000 was wrong — the correct answer is C: 750,000."
         },
         {
           "id": "l5_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "type": "TFNG",
+          "prompt": "According to Professor Amy Orben, COVID school closures only affected students academically and caused zero disruption to families or society.",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "FALSE",
+          "explanation": "She explicitly says COVID caused \"disruptions in both the family and society\" as well as school closures."
         }
       ],
       "notesPrompt": "While listening to \"Is Gen Z getting less intelligent?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -566,112 +565,115 @@
   },
   {
     "slug": "listening-bbc-06",
-    "title": "BBC Listening 06: Are microplastics harming us?",
+    "title": "BBC Listening 06: Are microplastics affecting our health?",
     "section": "LISTENING",
     "category": "BBC Audio · Signposting & Transitions",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "How much plastic do you use on a daily basis? And how much of it is used to package or prepare food? Recently, scientists are becoming increasingly concerned that microplastics, tiny bits of plastic invisible t…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Becca) exploring microplastics in seafood, the \"credit card a week\" myth, nylon factories, and practical reduction tips. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_06.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pnsz8p.mp3",
-    "audioDurationSeconds": 403,
+    "audioDurationSeconds": 404,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,signposting-transitions",
+    "tags": "bbc,audio,offline-ready,signposting-transitions,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pnt62q",
-      "contextSummary": "How much plastic do you use on a daily basis?  And how much of it is used to package or prepare food?",
+      "contextSummary": "Phil and Becca talk with Professor Shilpa Chokshi and UCL Professor Mark Miodownik about microplastics found in marine animals, emerging health evidence, and how long it really takes to ingest a credit card of plastic.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Signposting & Transitions. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "microplastics",
-        "harming",
-        "plastic",
-        "package"
+        "marine",
+        "emerging",
+        "correlation",
+        "spike",
+        "quantified",
+        "exposure"
       ],
       "questions": [
         {
           "id": "l6_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Are microplastics harming us?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "Which food group do scientists say is most affected by microplastics?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Seafood",
+            "Root vegetables",
+            "Breakfast cereals",
+            "Citrus fruits"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Seafood",
+          "explanation": "Phil states scientists have found seafood is one of the main food groups where microplastics can be found."
         },
         {
           "id": "l6_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "Where did the microplastics expert show Professor Shilpa Chokshi plastic particles inside marine animals?",
           "options": [
-            "How much plastic do you use on a daily basis?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "In their livers and hindguts",
+            "In their scales and fins only",
+            "Inside fish eyes exclusively",
+            "Only on the outside of seashells"
           ],
-          "answer": "How much plastic do you use on a daily basis?",
-          "explanation": "The episode introduces its central issue right away: \"How much plastic do you use on a daily basis?\"."
+          "answer": "In their livers and hindguts",
+          "explanation": "Shilpa reports seeing marine animals that looked like they had plastics \"in their livers and hindguts.\""
         },
         {
           "id": "l6_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "Which factory workers have scientists studied to look for links between high microplastic exposure and disease?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "People who worked in nylon factories",
+            "Workers in glass bottle plants",
+            "Commercial coffee roasters",
+            "Wooden furniture carpenters"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "People who worked in nylon factories",
+          "explanation": "Phil mentions scientists studied people who worked in nylon factories with high exposure to microplastics."
         },
         {
           "id": "l6_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Are microplastics harming us?\", which accent profile are you training on in this clip?",
+          "prompt": "What everyday beverage tip from the BBC programme helps reduce microplastic intake?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "Replace tea bags with loose-leaf tea",
+            "Drink only bottled water from plastic cups",
+            "Microwave tea in plastic food containers",
+            "Switch from metal spoons to disposable stirrers"
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "Replace tea bags with loose-leaf tea",
+          "explanation": "Phil notes another tip is to replace tea bags (which often contain microplastics) with loose-leaf tea."
         },
         {
           "id": "l6_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"mi___\" from this episode's topic (hint: 13 letters, related to \"Are microplastics harming us?\").",
-          "answer": "microplastics",
+          "prompt": "Quiz answer check: How many THOUSAND years would it actually take to ingest the amount of plastic in one credit card? (Write number, e.g. 23,000)",
+          "answer": "23,000",
           "acceptedAnswers": [
-            "microplastics",
-            "microplasticss",
-            "microplastic"
+            "23,000",
+            "23000",
+            "23",
+            "23 thousand"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"microplastics\"."
+          "explanation": "Becca guessed 33,000 years, but Phil reveals the real figure is B: 23,000 years — proving the \"credit card a week\" post is a myth."
         },
         {
           "id": "l6_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "What does \"quantified\" mean in Professor Mark Miodownik's comment?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "Measured and given a number or value",
+            "Completely hidden from researchers",
+            "Banned across all supermarkets",
+            "Proved harmless for children"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "Measured and given a number or value",
+          "explanation": "Becca defines it directly: \"If something is quantified, then it's measured and given a number or a value.\""
         }
       ],
       "notesPrompt": "While listening to \"Are microplastics harming us?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -679,112 +681,113 @@
   },
   {
     "slug": "listening-bbc-07",
-    "title": "BBC Listening 07: Learning from different generations",
+    "title": "BBC Listening 07: What can we learn from different generations?",
     "section": "LISTENING",
     "category": "BBC Audio · Cause & Effect Tracking",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "When you were younger, did you have a special bond with your grandparents? Many of us develop particularly close attachments with older family members, but did you know that this ability for the oldest and youn…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Georgie) on the Chester retirement-village nursery, \"grandfriends\", Ian's story, and breaking age stereotypes. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_07.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pmkqml.mp3",
-    "audioDurationSeconds": 411,
+    "audioDurationSeconds": 390,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,cause-effect-tracking",
+    "tags": "bbc,audio,offline-ready,cause-effect-tracking,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pmkr5c",
-      "contextSummary": "When you were younger, did you have a special bond with your grandparents?  Many of us develop particularly close attachments with older family members, but did you know that this ability for the oldest and youngest of our society to get along in a friendly way is not limited to families?",
+      "contextSummary": "Phil and Georgie visit a nursery inside a retirement village in Chester where older residents and young children share activities, hear from retired fighter pilot Ian, and examine Liz Ludden's findings on stereotypes.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Cause & Effect Tracking. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "generations",
-        "younger",
-        "special",
-        "grandparents"
+        "generation",
+        "fill a void",
+        "such and such",
+        "on the grapevine",
+        "break down stereotypes",
+        "lively"
       ],
       "questions": [
         {
           "id": "l7_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Learning from different generations\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "Where in England did the special nursery open inside a retirement village?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Chester (in the north-west of England)",
+            "Oxford (in the south-east)",
+            "Bristol (in the south-west)",
+            "Edinburgh (in Scotland)"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Chester (in the north-west of England)",
+          "explanation": "Phil specifies: \"In Chester, in the north-west of England, a nursery has opened up in a retirement village.\""
         },
         {
           "id": "l7_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "What nickname do the young children use for the older residents they spend time with?",
           "options": [
-            "When you were younger, did you have a special bond with your grandparents?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Grandfriends",
+            "Wise owls",
+            "Old pals",
+            "Story captains"
           ],
-          "answer": "When you were younger, did you have a special bond with your grandparents?",
-          "explanation": "The episode introduces its central issue right away: \"When you were younger, did you have a special bond with your grandparents?\"."
+          "answer": "Grandfriends",
+          "explanation": "Phil notes some of the older people — \"or grandfriends, as the children call them\" — lead activities like dance or crafts."
         },
         {
           "id": "l7_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "What was Ian's former career, and what craft activity did he help the children make?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "He was a fighter pilot and helped children make paper planes.",
+            "He was a chef and taught children how to bake bread.",
+            "He was a violinist and led the choir rehearsals.",
+            "He was a botanist and planted vegetable gardens."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "He was a fighter pilot and helped children make paper planes.",
+          "explanation": "Ian was once a fighter pilot, and Myra heard \"from the grapevine\" that he helps the children make paper planes."
         },
         {
           "id": "l7_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Learning from different generations\", which accent profile are you training on in this clip?",
+          "prompt": "What unexpected stereotype did co-founder Liz Ludden say was broken down in the nursery?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "Older residents can be just as lively and noisy as the children — sometimes needing to calm down!",
+            "Young children completely refused to speak to retired adults.",
+            "Older adults refused to participate in dance or crafts.",
+            "Retired residents slept through every morning session."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "Older residents can be just as lively and noisy as the children — sometimes needing to calm down!",
+          "explanation": "Liz laughs that sometimes it's the older people who are lively and energetic, and staff say \"Can we just calm this down a little bit?\""
         },
         {
           "id": "l7_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"ge___\" from this episode's topic (hint: 11 letters, related to \"Learning from different generations\").",
-          "answer": "generations",
+          "prompt": "Complete the quiz answer: Someone born in 1982 belongs to which generation? (1 word)",
+          "answer": "millennial",
           "acceptedAnswers": [
-            "generations",
-            "generationss",
-            "generation"
+            "millennial",
+            "millennials"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"generations\"."
+          "explanation": "Phil tells Georgie her guess (Gen X) was wrong — someone born in 1982 is a millennial."
         },
         {
           "id": "l7_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "What does the expression \"hear something on/from the grapevine\" mean?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "To hear a rumour or informal piece of news",
+            "To read an official university research report",
+            "To receive a formal email warning",
+            "To lose contact with an old friend"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "To hear a rumour or informal piece of news",
+          "explanation": "Phil explains: \"Hear from the grapevine is an expression meaning that something is a rumour.\""
         }
       ],
       "notesPrompt": "While listening to \"Learning from different generations\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -799,105 +802,105 @@
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "When was the last time you had a vaccination, and what was it for? Many of us get vaccinations when we are children or when we go travelling, but did you know that scientists have been developing vaccines that …",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Georgie) on personalised RNA cancer vaccines, cell biologist Anne Willis, and WHO cancer statistics. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_08.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pldlfg.mp3",
-    "audioDurationSeconds": 399,
+    "audioDurationSeconds": 377,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,opinion-vs-fact",
+    "tags": "bbc,audio,offline-ready,opinion-vs-fact,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pldm3h",
-      "contextSummary": "When was the last time you had a vaccination, and what was it for?  Many of us get vaccinations when we are children or when we go travelling, but did you know that scientists have been developing vaccines that can be personalised to help your body keep itself clear of some specific cancer types?",
+      "contextSummary": "Phil and Georgie explain how personalised vaccines train the immune system to target cancer cells remaining after tumour removal, featuring Anne Willis (BBC Radio 4 Inside Science) and WHO data.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Opinion vs Fact. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "vaccines",
-        "cancer",
-        "vaccination",
-        "vaccinations"
+        "a long time coming",
+        "false dawn",
+        "space",
+        "breakthrough",
+        "prime",
+        "promise"
       ],
       "questions": [
         {
           "id": "l8_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Could vaccines cure cancer?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "Unlike traditional preventative vaccines, how does the new skin-cancer vaccine being tested work?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "It treats patients AFTER a tumour is removed, targeting remaining cancer cells to stop them returning.",
+            "It is given to babies to stop all cancers forever.",
+            "It replaces all surgery using herbal tablets.",
+            "It slows down the immune system to reduce inflammation."
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "It treats patients AFTER a tumour is removed, targeting remaining cancer cells to stop them returning.",
+          "explanation": "Georgie clearly explains it is used after a tumour is removed to target cancer cells spread around the body so the cancer doesn't come back."
         },
         {
           "id": "l8_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "Why is this cancer vaccine described as made \"specially for each patient\"?",
           "options": [
-            "When was the last time you had a vaccination, and what was it for?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Scientists sequence DNA from the patient's removed tumour to spot mutations unique to their cancer cells.",
+            "Every patient receives a different coloured injection bottle.",
+            "Patients mix their own medicine at home with nurses.",
+            "Only blood relatives can donate vaccine ingredients."
           ],
-          "answer": "When was the last time you had a vaccination, and what was it for?",
-          "explanation": "The episode introduces its central issue right away: \"When was the last time you had a vaccination, and what was it for?\"."
+          "answer": "Scientists sequence DNA from the patient's removed tumour to spot mutations unique to their cancer cells.",
+          "explanation": "Anne Willis explains scientists sequence the DNA of the cancer cell to find differences on its surface and load those into an RNA vaccine."
         },
         {
           "id": "l8_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "What does presenter Tom Whipple mean by saying there have been \"false dawns\" in cancer vaccines?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "Times when progress looked promising, but turned out not to improve as expected.",
+            "Experiments conducted early in the morning in laboratories.",
+            "Equipment failures inside UK hospitals.",
+            "Vaccines that work only in cold northern climates."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "Times when progress looked promising, but turned out not to improve as expected.",
+          "explanation": "Georgie defines \"false dawns\" as meaning something looks like it's improving when it's actually not."
         },
         {
           "id": "l8_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Could vaccines cure cancer?\", which accent profile are you training on in this clip?",
+          "prompt": "What does it mean when scientists say the vaccine \"primes\" the immune system?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "It gets the immune system ready to recognise and fight cancer cells.",
+            "It permanently switches off white blood cells.",
+            "It guarantees side effects worse than chemotherapy.",
+            "It destroys healthy cells before tumours appear."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "It gets the immune system ready to recognise and fight cancer cells.",
+          "explanation": "Georgie notes: \"If you prime something, you get it ready.\""
         },
         {
           "id": "l8_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"va___\" from this episode's topic (hint: 8 letters, related to \"Could vaccines cure cancer?\").",
-          "answer": "vaccines",
+          "prompt": "Fill in the quiz answer: According to the World Health Organisation, which type of cancer was the MOST common worldwide in 2024 (2.4 million cases)? (Write 1 word before \"cancer\")",
+          "answer": "lung",
           "acceptedAnswers": [
-            "vaccines",
-            "vacciness",
-            "vaccine"
+            "lung",
+            "lung cancer"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"vaccines\"."
+          "explanation": "Phil guessed skin cancer, but Georgie reveals the correct answer is A: lung cancer (estimated 2.4 million cases in 2024)."
         },
         {
           "id": "l8_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "type": "TFNG",
+          "prompt": "Scientists say no more clinical trials are needed because the personalised skin-cancer vaccine is already 100% approved worldwide.",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "FALSE",
+          "explanation": "Georgie explicitly says: \"More trials are needed, but scientists are hopeful.\""
         }
       ],
       "notesPrompt": "While listening to \"Could vaccines cure cancer?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -905,112 +908,113 @@
   },
   {
     "slug": "listening-bbc-09",
-    "title": "BBC Listening 09: Is aircon the answer to a heating world?",
+    "title": "BBC Listening 09: Is air conditioning making the world hotter?",
     "section": "LISTENING",
     "category": "BBC Audio · Gist & Main Idea",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "Do you ever feel it is too hot to sleep? With climate change gradually increasing world temperatures, people across the world are becoming increasingly affected by hot weather. In many locations, air conditioni…",
+    "description": "Ad-free BBC 6 Minute English episode (Georgie & Neil) on AC growth, heat deaths in Europe, the power grid vicious cycle, passive cooling, and 1902 history. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_09.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pk7c8b.mp3",
-    "audioDurationSeconds": 379,
+    "audioDurationSeconds": 380,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,gist-main-idea",
+    "tags": "bbc,audio,offline-ready,gist-main-idea,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pk7d0p",
-      "contextSummary": "Do you ever feel it is too hot to sleep?  With climate change gradually increasing world temperatures, people across the world are becoming increasingly affected by hot weather.",
+      "contextSummary": "Georgie and Neil examine rising global demand for air conditioning, Dr Radhika Khosla's warning about grid collapse and vicious cycles, passive cooling alternatives, and why Willis Carrier invented AC in 1902.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Gist & Main Idea. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "aircon",
-        "answer",
-        "heating",
-        "climate"
+        "life-saving",
+        "inhabit",
+        "the grid",
+        "vicious cycle",
+        "passive cooling",
+        "shading"
       ],
       "questions": [
         {
           "id": "l9_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Is aircon the answer to a heating world?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "How many new air conditioning units do experts predict will be installed globally over the next 30 years?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "10 new units every second",
+            "10 new units every hour",
+            "100 new units every month",
+            "1 million units total over 30 years"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "10 new units every second",
+          "explanation": "Georgie states experts predict \"10 new air conditioning units will be installed every second for the next 30 years.\""
         },
         {
           "id": "l9_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "How many people in Europe are thought to have died as a result of that summer's extreme heat?",
           "options": [
-            "Do you ever feel it is too hot to sleep?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Over 30,000",
+            "Under 500",
+            "About 3,000",
+            "Over 300,000"
           ],
-          "answer": "Do you ever feel it is too hot to sleep?",
-          "explanation": "The episode introduces its central issue right away: \"Do you ever feel it is too hot to sleep?\"."
+          "answer": "Over 30,000",
+          "explanation": "Georgie notes: \"It's thought that across Europe over 30,000 people died as a result of this summer's heat.\""
         },
         {
           "id": "l9_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "Why does Dr Radhika Khosla describe heavy reliance on AC as a \"vicious cycle\"?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "AC uses lots of energy and raises emissions, warming the planet and creating demand for even more AC.",
+            "AC machines constantly break down during mild autumn weeks.",
+            "Cooling pipes freeze water supplies inside cities.",
+            "Houses become too cold and force people to run heaters all July."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "AC uses lots of energy and raises emissions, warming the planet and creating demand for even more AC.",
+          "explanation": "She explains AC leads to more emissions and energy use, making the world warmer, which forces us to use even more AC."
         },
         {
           "id": "l9_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Is aircon the answer to a heating world?\", which accent profile are you training on in this clip?",
+          "prompt": "Which example of \"passive cooling\" is highlighted first before turning on air conditioning?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "Cutting solar gain using shading such as trees, curtains, or blinds",
+            "Running electric fans in every room 24 hours a day",
+            "Painting roofs black to absorb morning sunlight",
+            "Keeping all windows sealed inside steel shutters"
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "Cutting solar gain using shading such as trees, curtains, or blinds",
+          "explanation": "Dr Khosla advises passive cooling first — cutting solar gain through shading like trees, curtains, or blinds."
         },
         {
           "id": "l9_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"ai___\" from this episode's topic (hint: 6 letters, related to \"Is aircon the answer to a heating world?\").",
-          "answer": "aircon",
+          "prompt": "Quiz answer check: When Willis Carrier invented modern air conditioning in 1902 at a printing company in Brooklyn, what was it originally used to dry? (1 word)",
+          "answer": "ink",
           "acceptedAnswers": [
-            "aircon",
-            "aircons",
-            "aircon"
+            "ink",
+            "dry ink",
+            "to dry ink"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"aircon\"."
+          "explanation": "Georgie corrects Neil's guess (\"clean air\") — the correct answer is B: to dry ink."
         },
         {
           "id": "l9_q6",
-          "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "type": "TFNG",
+          "prompt": "Dr Khosla mentions Lee Kuan Yew credited air conditioning with making civilisation possible in the tropics (such as Singapore).",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "TRUE",
+          "explanation": "She directly quotes Lee Kuan Yew saying air conditioning made civilisation possible in the tropics."
         }
       ],
       "notesPrompt": "While listening to \"Is aircon the answer to a heating world?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -1018,112 +1022,113 @@
   },
   {
     "slug": "listening-bbc-10",
-    "title": "BBC Listening 10: What should you eat for a better night’s sleep?",
+    "title": "BBC Listening 10: What should you eat for better sleep?",
     "section": "LISTENING",
     "category": "BBC Audio · Paraphrase Detection",
     "difficulty": "BAND_7",
     "examTrack": "BOTH",
     "durationMinutes": 16,
     "totalQuestions": 6,
-    "description": "Have you ever had the feeling of lying awake at night, unable to get to sleep? Many of us know what it is like to struggle with sleep, especially if we have drunk too much tea or coffee before bed! But did you …",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Georgie) on Mediterranean diets, fibre vs saturated fat, kiwi/cherry juice, supplements, and UK sleep stats. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_10.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0phyzz9.mp3",
-    "audioDurationSeconds": 423,
+    "audioDurationSeconds": 401,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,paraphrase-detection",
+    "tags": "bbc,audio,offline-ready,paraphrase-detection,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0phz9z7",
-      "contextSummary": "Have you ever had the feeling of lying awake at night, unable to get to sleep?  Many of us know what it is like to struggle with sleep, especially if we have drunk too much tea or coffee before bed!",
+      "contextSummary": "Phil and Georgie speak with Professor Marie-Pierre St-Onge and sleep doctor Allie Hare about how whole diets, fibre, and lower saturated fat support deep sleep far better than single \"magic bullet\" supplements.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Paraphrase Detection. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "better",
-        "nights",
-        "feeling",
-        "unable"
+        "nutrients",
+        "saturated fats",
+        "deep sleep",
+        "supplements",
+        "fed information",
+        "magic bullet"
       ],
       "questions": [
         {
           "id": "l10_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"What should you eat for a better night’s sleep?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "According to Georgie, what is more important for better sleep: single superfoods or specific nutrients?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "Particular nutrients within an overall healthy diet",
+            "Drinking three espresso shots before dinner",
+            "Eating only one type of fruit every night",
+            "Taking high-dose sleeping pills every evening"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "Particular nutrients within an overall healthy diet",
+          "explanation": "Georgie explains: \"It's less about particular foods and more about particular nutrients.\""
         },
         {
           "id": "l10_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "Which dietary pattern does Professor Marie-Pierre St-Onge associate with MORE deep sleep at night?",
           "options": [
-            "Have you ever had the feeling of lying awake at night, unable to get to sleep?",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "Higher in fibre (fruits, veg, whole grains) and lower in saturated fats",
+            "High in animal-based saturated fats and refined sugar",
+            "Strictly meat and dairy with zero vegetables",
+            "Skipping dinner completely every weekday"
           ],
-          "answer": "Have you ever had the feeling of lying awake at night, unable to get to sleep?",
-          "explanation": "The episode introduces its central issue right away: \"Have you ever had the feeling of lying awake at night, unable to get to sleep?\"."
+          "answer": "Higher in fibre (fruits, veg, whole grains) and lower in saturated fats",
+          "explanation": "She reports diets like the Mediterranean pattern — higher in fibre and lower in saturated fats — are linked to more deep sleep."
         },
         {
           "id": "l10_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "Which two specific foods are mentioned as having LIMITED research for sleep?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "Kiwi fruits and tart cherry juice",
+            "White chocolate and salted peanuts",
+            "Green apples and orange soda",
+            "Bananas and instant noodles"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "Kiwi fruits and tart cherry juice",
+          "explanation": "Georgie mentions limited research into \"kiwi fruits and also tart cherry juice.\""
         },
         {
           "id": "l10_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"What should you eat for a better night’s sleep?\", which accent profile are you training on in this clip?",
+          "prompt": "What does sleep doctor Allie Hare mean by saying there is no \"magic bullet\" supplement for sleep?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "There is no single simple powder or tablet that instantly fixes sleep.",
+            "People should buy expensive imported herbal powders online.",
+            "Supplements are illegal across the United Kingdom.",
+            "Only athletes benefit from sleeping pills."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "There is no single simple powder or tablet that instantly fixes sleep.",
+          "explanation": "Allie says social media feeds us miracle powders, but \"there is no such magic bullet\" — a simple solution that usually doesn't exist."
         },
         {
           "id": "l10_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"be___\" from this episode's topic (hint: 6 letters, related to \"What should you eat for a better night’s sleep?\").",
-          "answer": "better",
+          "prompt": "Fill in the quiz answer: What percentage of UK adults say they get less than 7 hours of sleep a night? (Write number, e.g. 35)",
+          "answer": "35",
           "acceptedAnswers": [
-            "better",
-            "betters",
-            "better"
+            "35",
+            "35%"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"better\"."
+          "explanation": "Georgie confirms Phil's guess of C (35%) is correct according to YouGov data."
         },
         {
           "id": "l10_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "What does Phil mention can keep him lying awake for hours besides overthinking?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "Having a cup of coffee later than he should",
+            "Reading printed newspapers before bed",
+            "Listening to gentle classical music",
+            "Sleeping in a cool dark bedroom"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "Having a cup of coffee later than he should",
+          "explanation": "Phil laughs: \"Or even worse, if I've had a cup of coffee later than I should, sometimes I can lie there for hours.\""
         }
       ],
       "notesPrompt": "While listening to \"What should you eat for a better night’s sleep?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -1131,112 +1136,114 @@
   },
   {
     "slug": "listening-bbc-11",
-    "title": "BBC Listening 11: Why has gold got so expensive?",
+    "title": "BBC Listening 11: Why do people buy gold?",
     "section": "LISTENING",
     "category": "BBC Audio · Speaker Attitude",
     "difficulty": "BAND_8",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "Many of us own jewellery or other items that are gold coloured, but do you own anything that is made from real gold? Gold is a precious metal, which means that there is a limited supply in the world. This not o…",
+    "description": "Ad-free BBC 6 Minute English episode (Phil & Georgie) on record 2026 gold prices, ancient coins, safe havens, finite supply, and global crises. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_11.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pgs15w.mp3",
-    "audioDurationSeconds": 419,
+    "audioDurationSeconds": 402,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,speaker-attitude",
+    "tags": "bbc,audio,offline-ready,speaker-attitude,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pgs2w6",
-      "contextSummary": "Many of us own jewellery or other items that are gold coloured, but do you own anything that is made from real gold?  Gold is a precious metal, which means that there is a limited supply in the world.",
+      "contextSummary": "Phil and Georgie examine why gold reached a record high in early 2026, interviewing experts Suki Cooper, Catherine Schenk, and John Reade about safe-haven investing, finite mining supply, and total mined gold.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Speaker Attitude. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "expensive",
-        "jewellery",
-        "coloured",
-        "precious"
+        "asset",
+        "safe haven",
+        "out of thin air",
+        "alchemy",
+        "ethereal",
+        "a hankering for"
       ],
       "questions": [
         {
           "id": "l11_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Why has gold got so expensive?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "When did experts discover the earliest gold coins thought to have been used for trade?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "6th century BC",
+            "15th century AD",
+            "19th century AD",
+            "1st century AD"
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "6th century BC",
+          "explanation": "Phil notes experts discovered gold in coins thought to be made in the 6th century BC, easier to trade than cattle or timber."
         },
         {
           "id": "l11_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "According to Suki Cooper, why is gold called a \"safe haven\"?",
           "options": [
-            "Many of us own jewellery or other items that are gold coloured, but do you own anything that is made from real…",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "It is neutral and not tied to one particular government, economy, or market.",
+            "It is printed freely by central banks during recessions.",
+            "Governments guarantee a fixed price every January.",
+            "It can be produced in chemical laboratories cheaply."
           ],
-          "answer": "Many of us own jewellery or other items that are gold coloured, but do you own anything that is made from real…",
-          "explanation": "The episode introduces its central issue right away: \"Many of us own jewellery or other items that are gold coloured, but do you own anything that is made from real gold?\"."
+          "answer": "It is neutral and not tied to one particular government, economy, or market.",
+          "explanation": "Suki says gold is neutral — unconnected to one government, economy, or market — making it a long-term store of value."
         },
         {
           "id": "l11_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "What does Professor Catherine Schenk mean by saying gold cannot be created \"out of thin air through alchemy\"?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "You cannot magically manufacture unlimited gold from nothing, so supply stays controlled.",
+            "Gold mines are only located in thin mountain air.",
+            "Paper money lasts longer than metal coins.",
+            "Chemists will soon turn iron into gold cheaply."
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "You cannot magically manufacture unlimited gold from nothing, so supply stays controlled.",
+          "explanation": "She contrasts gold's fixed mined supply with paper money, explaining alchemy tried impossible things like making gold from ordinary metals."
         },
         {
           "id": "l11_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Why has gold got so expensive?\", which accent profile are you training on in this clip?",
+          "prompt": "Which world events did Phil cite as pushing central banks to buy more gold in early 2026?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "Wars in Ukraine and the Middle East, plus US tariffs on international products",
+            "Record harvests of wheat and coffee across Asia",
+            "Falling electricity costs across European cities",
+            "A sharp decline in global smartphone production"
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "Wars in Ukraine and the Middle East, plus US tariffs on international products",
+          "explanation": "Phil explicitly lists wars in Ukraine and the Middle East plus US tariffs as factors driving banks toward gold."
         },
         {
           "id": "l11_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"ex___\" from this episode's topic (hint: 9 letters, related to \"Why has gold got so expensive?\").",
-          "answer": "expensive",
+          "prompt": "Quiz answer check: Over how many THOUSAND tonnes of gold have been extracted from the Earth to date? (Write number, e.g. 200,000)",
+          "answer": "200,000",
           "acceptedAnswers": [
-            "expensive",
-            "expensives",
-            "expensive"
+            "200,000",
+            "200000",
+            "200 thousand"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"expensive\"."
+          "explanation": "Phil confirms Georgie's guess of C — over 200,000 tonnes of gold have been mined."
         },
         {
           "id": "l11_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "Why does strategist John Reade say people have a \"hankering for\" gold in today's \"ethereal\" world?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "So much online feels virtual and disappears, whereas gold is solid and dependable.",
+            "Modern shoppers prefer digital-only items over physical wealth.",
+            "Gold jewellery is required by law in UK banks.",
+            "Paper money is heavier to carry than gold bars."
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "So much online feels virtual and disappears, whereas gold is solid and dependable.",
+          "explanation": "John contrasts the ethereal/virtual online world with gold being solid, dependable, and representing traditional value."
         }
       ],
       "notesPrompt": "While listening to \"Why has gold got so expensive?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
@@ -1244,112 +1251,113 @@
   },
   {
     "slug": "listening-bbc-12",
-    "title": "BBC Listening 12: Are people drinking less alcohol?",
+    "title": "BBC Listening 12: Is this the end of British drinking culture?",
     "section": "LISTENING",
     "category": "BBC Audio · Distractor Trap Focus",
     "difficulty": "BAND_8",
     "examTrack": "BOTH",
     "durationMinutes": 15,
     "totalQuestions": 6,
-    "description": "In recent generations many people have chosen to stop drinking alcohol. Surveys from the UK suggest that 16 to 24-year-olds are more likely to be non-drinkers than the older generations. Many people are sharing…",
+    "description": "Ad-free BBC 6 Minute English episode (Georgie & Neil) on young adults giving up alcohol, Dry January, Daniel's 6-year story, and pushback trends. 6 real comprehension questions.",
     "audioUrl": "/audio/listening/bbc_6min_12.mp3",
     "audioRemoteUrl": "https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pfllv6.mp3",
-    "audioDurationSeconds": 409,
+    "audioDurationSeconds": 388,
     "audioSource": "BBC Learning English - 6 Minute English",
     "audioAccent": "British English (RP / Modern UK)",
-    "tags": "bbc,audio,offline-ready,distractor-trap-focus",
+    "tags": "bbc,audio,offline-ready,distractor-trap-focus,verified-ad-free",
     "content": {
-      "audioNote": "Real BBC Learning English MP3 stored locally for instant, offline-ready iPhone playback.",
+      "audioNote": "100% ad-free trimmed BBC 6 Minute English episode (sponsor pre-roll & post-roll removed). All 6 questions below are verified directly from this audio.",
       "sourceUrl": "https://www.bbc.co.uk/programmes/p0pflmn5",
-      "contextSummary": "In recent generations many people have chosen to stop drinking alcohol.  Surveys from the UK suggest that 16 to 24-year-olds are more likely to be non-drinkers than the older generations.",
+      "contextSummary": "Georgie and Neil examine why 16–24-year-olds in the UK increasingly avoid alcohol, hearing Daniel's experience post-COVID and Millie's thoughts on self-optimisation content and cultural pushback.",
       "examStrategy": [
         "Listen once at 1.0× speed like the real IELTS exam without pausing.",
         "Focus today's drill on: Distractor Trap Focus. Track how presenters paraphrase ideas from the opening question.",
         "Replay at 1.25× speed afterward to train your ear for fast British RP transitions and connected speech."
       ],
       "vocabularyWatchlist": [
-        "drinking",
-        "alcohol",
-        "recent",
-        "generations"
+        "sober",
+        "societal pressure",
+        "the norm",
+        "self-optimisation content",
+        "tout",
+        "pushback"
       ],
       "questions": [
         {
           "id": "l12_q1",
           "type": "MCQ",
-          "prompt": "Based on the episode theme (\"Are people drinking less alcohol?\"), which IELTS listening strategy best prepares you before pressing play?",
+          "prompt": "What surprising personal update does Neil share with Georgie at the start of the episode?",
           "options": [
-            "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-            "Ignore the opening question and memorize only the final 10 seconds",
-            "Focus solely on spelling presenters’ first names throughout",
-            "Wait until the audio ends before reading any question prompt"
+            "He hasn't had an alcoholic drink at all this year.",
+            "He opened a traditional British pub in London.",
+            "He drank three times as much at weekends as last year.",
+            "He started brewing cider in his kitchen."
           ],
-          "answer": "Predict synonyms for key nouns and listen for the presenters’ contrasting views",
-          "explanation": "Band 8+ listeners anticipate paraphrases and signposting phrases before audio playback starts."
+          "answer": "He hasn't had an alcoholic drink at all this year.",
+          "explanation": "Neil tells Georgie: \"I haven't had an alcoholic drink this year\" — and says he feels very good."
         },
         {
           "id": "l12_q2",
           "type": "MCQ",
-          "prompt": "Which topic area does this real BBC 6 Minute English episode directly examine?",
+          "prompt": "Which age group in the UK do surveys suggest is MORE likely to be non-drinkers than older generations?",
           "options": [
-            "In recent generations many people have chosen to stop drinking alcohol.",
-            "Quarterly accounting depreciation rules for commercial banks",
-            "Step-by-step installation instructions for industrial boilers",
-            "14th-century maritime border disputes in the Arctic"
+            "16- to 24-year-olds",
+            "55- to 64-year-olds",
+            "35- to 44-year-olds",
+            "Over-70s only"
           ],
-          "answer": "In recent generations many people have chosen to stop drinking alcohol.",
-          "explanation": "The episode introduces its central issue right away: \"In recent generations many people have chosen to stop drinking alcohol.\"."
+          "answer": "16- to 24-year-olds",
+          "explanation": "Georgie notes surveys suggest 16- to 24-year-olds are more likely to be non-drinkers than older generations."
         },
         {
           "id": "l12_q3",
           "type": "MCQ",
-          "prompt": "In natural BBC two-speaker discussions like this one, what commonly signals a distractor trap before the real answer?",
+          "prompt": "What event gave Daniel the confidence to stop drinking alcohol for six years?",
           "options": [
-            "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-            "A speaker stating the exact question number out loud",
-            "Three seconds of complete silence before the word \"answer\"",
-            "Background music fading in before every correct option"
+            "The COVID-19 lockdown, when pubs and social pressure paused",
+            "Winning a marathon trophy in university",
+            "Moving to a country where alcohol is strictly banned",
+            "Reading a newspaper ad for Dry January"
           ],
-          "answer": "Contrast markers such as \"actually\", \"although\", \"wait\", or \"however\"",
-          "explanation": "Speakers often float an initial assumption and immediately revise it after \"actually\" or \"however\"."
+          "answer": "The COVID-19 lockdown, when pubs and social pressure paused",
+          "explanation": "Daniel says COVID lockdown gave him the confidence to step away from drinking work/uni norms; he has now been sober for 6 years."
         },
         {
           "id": "l12_q4",
           "type": "MCQ",
-          "prompt": "To verify your Band 8 comprehension of \"Are people drinking less alcohol?\", which accent profile are you training on in this clip?",
+          "prompt": "Why does Millie mention a \"pushback\" against sober self-optimisation content?",
           "options": [
-            "British English (RP / Modern UK conversational & broadcast)",
-            "Synthetic text-to-speech robotic monotone",
-            "Regional Scottish Gaelic with no English subtitles",
-            "Slow elementary A1 isolated word list"
+            "People feel sobriety got overly tied to \"5 am workouts & wellness\" trends and now celebrate balance/having fun again.",
+            "Celebrities unanimously banned all alcohol photos from Instagram.",
+            "Young people stopped using social media completely.",
+            "Fitness clubs closed down across London."
           ],
-          "answer": "British English (RP / Modern UK conversational & broadcast)",
-          "explanation": "BBC 6 Minute English mirrors the exact modern British RP register frequently heard in IELTS Sections 2–4."
+          "answer": "People feel sobriety got overly tied to \"5 am workouts & wellness\" trends and now celebrate balance/having fun again.",
+          "explanation": "Millie says sobriety got touted alongside 5am Hyrox/self-optimisation content, sparking a pushback era on social media."
         },
         {
           "id": "l12_q5",
           "type": "FILL_BLANK",
-          "prompt": "Active listening keyword check: write the core theme word \"dr___\" from this episode's topic (hint: 8 letters, related to \"Are people drinking less alcohol?\").",
-          "answer": "drinking",
+          "prompt": "Quiz answer check: What is the popular two-word challenge called when people give up alcohol for all of January? (Write 2 words)",
+          "answer": "dry january",
           "acceptedAnswers": [
-            "drinking",
-            "drinkings",
-            "drinking"
+            "dry january",
+            "dry-january"
           ],
-          "explanation": "Exact spelling matters in IELTS Listening—missing a letter or plural ending forfeits the point. Target word: \"drinking\"."
+          "explanation": "Georgie reveals the quiz answer is C: Dry January."
         },
         {
           "id": "l12_q6",
           "type": "MCQ",
-          "prompt": "After completing your first 1.0× listen, which review habit gives the fastest jump from Band 7 to Band 8.5?",
+          "prompt": "What does \"societal pressure\" mean in Daniel's story?",
           "options": [
-            "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-            "Never check wrong answers and immediately start another podcast",
-            "Read only the title three times without listening again",
-            "Slow the audio permanently to 0.5× speed"
+            "Feeling you need to do something because lots of people around you are doing it",
+            "Paying higher taxes to local government",
+            "Exercising early in the morning before work",
+            "Refusing to attend university lectures"
           ],
-          "answer": "Log missed paraphrases and re-listen to the 20-second segment at 1.25× speed",
-          "explanation": "Error logging plus targeted speed replay builds rapid auditory decoding under exam pressure."
+          "answer": "Feeling you need to do something because lots of people around you are doing it",
+          "explanation": "Georgie defines societal pressure as feeling you need to do something because lots of people around you are doing it."
         }
       ],
       "notesPrompt": "While listening to \"Are people drinking less alcohol?\", jot down: (1) the quiz question asked by the host, (2) 3 new vocabulary words & their meanings, and (3) a 2-sentence summary in your own words."
