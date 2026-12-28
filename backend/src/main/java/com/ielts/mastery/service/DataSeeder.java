@@ -9,15 +9,18 @@ import com.ielts.mastery.repository.PracticeTestRepository;
 import com.ielts.mastery.repository.VocabItemRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Component
-public class DataSeeder implements CommandLineRunner {
+public class DataSeeder {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
 
@@ -30,15 +33,39 @@ public class DataSeeder implements CommandLineRunner {
         this.vocabRepo = vocabRepo;
     }
 
-    @Override
-    public void run(String... args) throws Exception {
-        // Seed shared IELTS practice test catalog incrementally (never overwrites user records)
+    /**
+     * Runs asynchronously AFTER Tomcat starts listening so /api/ping and /api/health
+     * pass immediately on cloud free tiers (never blocks port binding or causes 502 timeouts).
+     */
+    @EventListener(ApplicationReadyEvent.class)
+    public void onReady() {
+        Thread seederThread = new Thread(this::seedCatalogSafely, "ielts-catalog-seeder");
+        seederThread.setDaemon(true);
+        seederThread.start();
+    }
+
+    private void seedCatalogSafely() {
+        try {
+            seedTests();
+        } catch (Exception e) {
+            log.warn("Practice test seed check skipped/deferred due to error: {}", e.getMessage());
+        }
+        try {
+            seedVocab();
+        } catch (Exception e) {
+            log.warn("Vocabulary seed check skipped/deferred due to error: {}", e.getMessage());
+        }
+    }
+
+    private void seedTests() throws Exception {
+        Set<String> existingSlugs = testRepo.findAllSlugs();
+        List<PracticeTest> toInsert = new ArrayList<>();
+
         try (InputStream is = new ClassPathResource("seed/tests.json").getInputStream()) {
             JsonNode array = objectMapper.readTree(is);
-            int added = 0;
             for (JsonNode node : array) {
                 String slug = node.path("slug").asText();
-                if (testRepo.findBySlug(slug).isPresent()) {
+                if (slug.isBlank() || existingSlugs.contains(slug)) {
                     continue;
                 }
                 PracticeTest t = new PracticeTest();
@@ -68,32 +95,41 @@ public class DataSeeder implements CommandLineRunner {
                 }
                 t.setTags(node.path("tags").asText(""));
                 t.setContentJson(objectMapper.writeValueAsString(node.path("content")));
-                testRepo.save(t);
-                added++;
-            }
-            if (added > 0) {
-                log.info("Synced {} new IELTS practice tests into PostgreSQL (total: {}).", added, testRepo.count());
+                toInsert.add(t);
             }
         }
 
-        // Seed shared Band 8+ vocabulary catalog (per-user mastery lives in user_vocab_progress)
-        if (vocabRepo.count() == 0) {
-            try (InputStream is = new ClassPathResource("seed/vocab.json").getInputStream()) {
-                List<JsonNode> nodes = objectMapper.readValue(is, new TypeReference<>() {});
-                for (JsonNode n : nodes) {
-                    VocabItem v = new VocabItem();
-                    v.setWord(n.path("word").asText());
-                    v.setPhonetic(n.path("phonetic").asText(""));
-                    v.setPartOfSpeech(n.path("partOfSpeech").asText(""));
-                    v.setDefinition(n.path("definition").asText(""));
-                    v.setCollocation(n.path("collocation").asText(""));
-                    v.setExampleSentence(n.path("exampleSentence").asText(""));
-                    v.setBandLevel(n.path("bandLevel").asText("8.0+"));
-                    v.setTopic(n.path("topic").asText("Academic"));
-                    vocabRepo.save(v);
-                }
-                log.info("Seeded {} Band 8+ vocabulary items.", nodes.size());
+        if (!toInsert.isEmpty()) {
+            testRepo.saveAll(toInsert);
+            log.info("Synced {} new IELTS practice tests into PostgreSQL (total: {}).", toInsert.size(), testRepo.count());
+        } else {
+            log.info("Practice test catalog already up to date ({} tests).", existingSlugs.size());
+        }
+    }
+
+    private void seedVocab() throws Exception {
+        if (vocabRepo.count() > 0) {
+            return;
+        }
+        List<VocabItem> toInsert = new ArrayList<>();
+        try (InputStream is = new ClassPathResource("seed/vocab.json").getInputStream()) {
+            List<JsonNode> nodes = objectMapper.readValue(is, new TypeReference<>() {});
+            for (JsonNode n : nodes) {
+                VocabItem v = new VocabItem();
+                v.setWord(n.path("word").asText());
+                v.setPhonetic(n.path("phonetic").asText(""));
+                v.setPartOfSpeech(n.path("partOfSpeech").asText(""));
+                v.setDefinition(n.path("definition").asText(""));
+                v.setCollocation(n.path("collocation").asText(""));
+                v.setExampleSentence(n.path("exampleSentence").asText(""));
+                v.setBandLevel(n.path("bandLevel").asText("8.0+"));
+                v.setTopic(n.path("topic").asText("Academic"));
+                toInsert.add(v);
             }
+        }
+        if (!toInsert.isEmpty()) {
+            vocabRepo.saveAll(toInsert);
+            log.info("Seeded {} Band 8+ vocabulary items.", toInsert.size());
         }
     }
 }

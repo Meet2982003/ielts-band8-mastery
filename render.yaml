@@ -11,4 +11,4 @@ services:
         value: https://*.vercel.app,http://localhost:3000
       - key: GEMINI_API_KEY
         sync: false
-    healthCheckPath: /api/health
+    healthCheckPath: /api/ping

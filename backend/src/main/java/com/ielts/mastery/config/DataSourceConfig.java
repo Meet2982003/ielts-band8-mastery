@@ -29,8 +29,12 @@ public class DataSourceConfig {
         HikariConfig config = new HikariConfig();
         config.setDriverClassName("org.postgresql.Driver");
         config.setMaximumPoolSize(5);
-        config.setMinimumIdle(1);
-        config.setConnectionTimeout(20000);
+        config.setMinimumIdle(0);
+        config.setConnectionTimeout(30000);
+        config.setIdleTimeout(300000);
+        config.setMaxLifetime(540000);
+        config.setKeepaliveTime(60000);
+        config.setInitializationFailTimeout(-1);
 
         String rawUrl = (databaseUrl != null && !databaseUrl.isBlank()) ? databaseUrl.trim() : springDatasourceUrl.trim();
 

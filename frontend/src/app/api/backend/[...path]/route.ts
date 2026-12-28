@@ -2,9 +2,44 @@ import { NextRequest, NextResponse } from "next/server";
 
 const COOKIE_NAME = "ielts_session";
 const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const GATEWAY_STATUSES = new Set([502, 503, 504]);
 
 function getBackendOrigin() {
   return (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+}
+
+function wakingResponse(detail?: string) {
+  return NextResponse.json(
+    {
+      error:
+        detail ||
+        "Our free-tier server is waking up or restarting. Please wait 30–60 seconds and try again.",
+      code: "BACKEND_WAKING",
+    },
+    { status: 503 }
+  );
+}
+
+async function fetchUpstream(
+  targetUrl: string,
+  method: string,
+  headers: Headers,
+  body: string | undefined,
+  timeoutMs = 25000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(targetUrl, {
+      method,
+      headers,
+      body,
+      cache: "no-store",
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
@@ -25,24 +60,27 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
 
   let upstream: Response;
   try {
-    upstream = await fetch(targetUrl, {
-      method,
-      headers,
-      body,
-      cache: "no-store",
-    });
+    upstream = await fetchUpstream(targetUrl, method, headers, body);
+    // One automatic retry on idempotent GET if backend just started waking
+    if (method === "GET" && GATEWAY_STATUSES.has(upstream.status)) {
+      await new Promise((r) => setTimeout(r, 2000));
+      upstream = await fetchUpstream(targetUrl, method, headers, body);
+    }
   } catch {
-    return NextResponse.json(
-      {
-        error: "Could not reach backend server. If on free hosting, it may be waking up (~45s).",
-        code: "BACKEND_UNREACHABLE",
-      },
-      { status: 503 }
+    return wakingResponse();
+  }
+
+  const upstreamType = (upstream.headers.get("content-type") || "").toLowerCase();
+  const isJson = upstreamType.includes("application/json");
+
+  // Never leak raw Cloudflare/Render HTML 502/503/504 pages back to the UI
+  if (GATEWAY_STATUSES.has(upstream.status) && !isJson) {
+    return wakingResponse(
+      "The backend service is temporarily unavailable (Render 502/restarting). Please wait a minute and try again."
     );
   }
 
   const rawText = await upstream.text();
-  const isJson = (upstream.headers.get("content-type") || "").includes("application/json");
   const isSecure =
     request.nextUrl.protocol === "https:" ||
     request.headers.get("x-forwarded-proto") === "https";
@@ -85,6 +123,10 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
     } catch {
       // fall through
     }
+  }
+
+  if (!isJson && upstream.status >= 500) {
+    return wakingResponse();
   }
 
   const res = new NextResponse(rawText, {

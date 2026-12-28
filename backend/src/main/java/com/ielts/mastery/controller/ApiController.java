@@ -68,6 +68,19 @@ public class ApiController {
         return authService.resolveUser(authHeader);
     }
 
+    /**
+     * Ultra-lightweight keep-alive & container health probe (ZERO database queries).
+     * Lets free uptime monitors keep Render awake without consuming Neon DB compute hours.
+     */
+    @GetMapping("/ping")
+    public Map<String, Object> ping() {
+        return Map.of(
+                "status", "UP",
+                "service", "ielts-mastery-backend",
+                "timestamp", LocalDateTime.now().toString()
+        );
+    }
+
     @GetMapping("/health")
     public Map<String, Object> health() {
         return Map.of(

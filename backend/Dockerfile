@@ -11,4 +11,5 @@ WORKDIR /app
 COPY --from=builder /app/target/ielts-mastery-backend-1.0.0.jar app.jar
 ENV PORT=8080
 EXPOSE 8080
-CMD ["sh", "-c", "java -Xmx384m -Dserver.port=${PORT:-8080} -jar app.jar"]
+# Tuned for 512 MB free containers (prevents OOM Kill / 502 Bad Gateway)
+CMD ["sh", "-c", "java -Xms128m -Xmx256m -XX:MaxMetaspaceSize=112m -XX:+UseSerialGC -Djava.security.egd=file:/dev/./urandom -Dserver.port=${PORT:-8080} -jar app.jar"]

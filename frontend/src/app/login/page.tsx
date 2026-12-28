@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -46,6 +46,23 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [suggestRegister, setSuggestRegister] = useState(false);
+  const [serverStatus, setServerStatus] = useState<"checking" | "ready" | "waking">("checking");
+
+  // Silently warm up backend as soon as login screen opens (prevents cold-start delay on submit)
+  useEffect(() => {
+    let active = true;
+    fetch("/api/backend/api/ping", { cache: "no-store" })
+      .then((res) => {
+        if (!active) return;
+        setServerStatus(res.status >= 500 ? "waking" : "ready");
+      })
+      .catch(() => {
+        if (active) setServerStatus("waking");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const switchMode = (next: Mode, prefillIdentifier?: string) => {
     setMode(next);
@@ -175,6 +192,14 @@ export default function LoginPage() {
               Create Account
             </button>
           </div>
+
+          {/* Gentle Backend Status Notice when free-tier container is waking */}
+          {serverStatus === "waking" && !error && (
+            <div className="mb-4 rounded-xl border border-amber-500/35 bg-amber-950/35 px-3.5 py-2.5 text-[12px] text-amber-200 flex items-center gap-2">
+              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-amber-400" />
+              <span>Server is starting up — please wait a few seconds before submitting.</span>
+            </div>
+          )}
 
           {/* Error / Unregistered Account Prompt */}
           {error && (

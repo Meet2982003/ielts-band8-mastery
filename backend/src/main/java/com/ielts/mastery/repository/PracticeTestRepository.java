@@ -9,11 +9,15 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public interface PracticeTestRepository extends JpaRepository<PracticeTest, Long> {
     Optional<PracticeTest> findBySlug(String slug);
     long countBySection(String section);
     List<PracticeTest> findTop6BySectionOrderByIdAsc(String section);
+
+    @Query("SELECT t.slug FROM PracticeTest t")
+    Set<String> findAllSlugs();
 
     @Query("SELECT t FROM PracticeTest t WHERE " +
            "(:section IS NULL OR :section = '' OR t.section = :section) AND " +
