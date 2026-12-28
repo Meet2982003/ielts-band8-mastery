@@ -10,12 +10,25 @@ import {
   CalendarCheck,
   Settings,
   Award,
+  BookText,
+  BookMarked,
 } from "lucide-react";
 
-const NAV_ITEMS = [
+const SIDEBAR_ITEMS = [
   { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/practice", label: "Practice", icon: BookOpenCheck },
   { href: "/mocks", label: "Mocks", icon: Timer },
+  { href: "/vocabulary", label: "Vocabulary", icon: BookMarked },
+  { href: "/grammar", label: "Grammar", icon: BookText },
+  { href: "/coach", label: "Coach Aria", icon: Sparkles },
+  { href: "/plan", label: "9-Day Plan", icon: CalendarCheck },
+];
+
+const MOBILE_ITEMS = [
+  { href: "/", label: "Home", icon: LayoutDashboard },
+  { href: "/practice", label: "Practice", icon: BookOpenCheck },
+  { href: "/vocabulary", label: "Vocab", icon: BookMarked },
+  { href: "/grammar", label: "Grammar", icon: BookText },
   { href: "/coach", label: "Coach", icon: Sparkles },
   { href: "/plan", label: "Plan", icon: CalendarCheck },
 ];
@@ -48,7 +61,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="flex-1 px-3 space-y-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {SIDEBAR_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = isActive(href);
             return (
               <Link
@@ -61,10 +74,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.4 : 2} />
-                <span>{label === "Coach" ? "Coach Aria" : label === "Plan" ? "9-Day Plan" : label}</span>
+                <span>{label}</span>
                 {href === "/coach" && (
                   <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand text-white">
                     AI
+                  </span>
+                )}
+                {href === "/vocabulary" && (
+                  <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                    All
                   </span>
                 )}
               </Link>
@@ -78,7 +96,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             Band 8+ Guarantee Track
           </div>
           <p className="text-[11px] leading-relaxed text-indigo-100/90">
-            128+ tests, real BBC audio, and adaptive daily targets calibrated for Jan 6, 2027.
+            198+ tests, 100 real BBC audios, 9,900+ words, and adaptive targets for Jan 6, 2027.
           </p>
         </div>
 
@@ -142,8 +160,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="Mobile Navigation"
           className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/92 backdrop-blur-xl border-t border-slate-200/80 shadow-nav safe-bottom"
         >
-          <div className="grid grid-cols-5 px-2 pt-2">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          <div className="grid grid-cols-6 px-1 pt-2">
+            {MOBILE_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               return (
                 <Link

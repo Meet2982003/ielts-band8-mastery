@@ -22,6 +22,7 @@ public class ApiController {
     private final TestAttemptRepository attemptRepo;
     private final StudyPlanTaskRepository taskRepo;
     private final VocabItemRepository vocabRepo;
+    private final SavedWordRepository savedWordRepo;
     private final UserProfileRepository profileRepo;
     private final DashboardService dashboardService;
     private final IeltsScoringService scoringService;
@@ -32,6 +33,7 @@ public class ApiController {
                          TestAttemptRepository attemptRepo,
                          StudyPlanTaskRepository taskRepo,
                          VocabItemRepository vocabRepo,
+                         SavedWordRepository savedWordRepo,
                          UserProfileRepository profileRepo,
                          DashboardService dashboardService,
                          IeltsScoringService scoringService,
@@ -40,6 +42,7 @@ public class ApiController {
         this.attemptRepo = attemptRepo;
         this.taskRepo = taskRepo;
         this.vocabRepo = vocabRepo;
+        this.savedWordRepo = savedWordRepo;
         this.profileRepo = profileRepo;
         this.dashboardService = dashboardService;
         this.scoringService = scoringService;
@@ -293,6 +296,77 @@ public class ApiController {
             item.setNextReviewAt(LocalDateTime.now().plusHours(knewIt ? (long) Math.pow(2, nextLevel) * 6 : 2));
             return ResponseEntity.ok(vocabRepo.save(item));
         }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/saved-words")
+    public List<Map<String, Object>> getSavedWords() {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (SavedWord s : savedWordRepo.findAllByOrderByCreatedAtDesc()) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("id", s.getId());
+            m.put("word", s.getWord());
+            m.put("phonetic", s.getPhonetic() != null ? s.getPhonetic() : "");
+            m.put("partOfSpeech", s.getPartOfSpeech() != null ? s.getPartOfSpeech() : "");
+            m.put("definition", s.getDefinition() != null ? s.getDefinition() : "");
+            m.put("example", s.getExample() != null ? s.getExample() : "");
+            m.put("savedAt", s.getCreatedAt() != null ? s.getCreatedAt().toString() : "");
+            List<String> syns = new ArrayList<>();
+            try {
+                if (s.getSynonymsJson() != null && !s.getSynonymsJson().isBlank()) {
+                    JsonNode arr = objectMapper.readTree(s.getSynonymsJson());
+                    if (arr.isArray()) {
+                        for (JsonNode n : arr) syns.add(n.asText());
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+            m.put("synonyms", syns);
+            out.add(m);
+        }
+        return out;
+    }
+
+    @PostMapping("/saved-words")
+    public ResponseEntity<Map<String, Object>> saveWord(@RequestBody Map<String, Object> body) {
+        String word = body.get("word") != null ? String.valueOf(body.get("word")).trim().toLowerCase(Locale.ROOT) : "";
+        if (word.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Word is required"));
+        }
+        SavedWord s = savedWordRepo.findByWordIgnoreCase(word).orElseGet(SavedWord::new);
+        s.setWord(word);
+        s.setPhonetic(body.get("phonetic") != null ? String.valueOf(body.get("phonetic")) : "");
+        s.setPartOfSpeech(body.get("partOfSpeech") != null ? String.valueOf(body.get("partOfSpeech")) : "");
+        s.setDefinition(body.get("definition") != null ? String.valueOf(body.get("definition")) : "");
+        s.setExample(body.get("example") != null ? String.valueOf(body.get("example")) : "");
+        try {
+            Object rawSyns = body.get("synonyms");
+            s.setSynonymsJson(objectMapper.writeValueAsString(rawSyns instanceof List<?> ? rawSyns : List.of()));
+        } catch (Exception e) {
+            s.setSynonymsJson("[]");
+        }
+        if (s.getCreatedAt() == null) s.setCreatedAt(LocalDateTime.now());
+        savedWordRepo.save(s);
+
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("id", s.getId());
+        m.put("word", s.getWord());
+        m.put("phonetic", s.getPhonetic());
+        m.put("partOfSpeech", s.getPartOfSpeech());
+        m.put("definition", s.getDefinition());
+        m.put("example", s.getExample());
+        m.put("synonyms", body.get("synonyms") instanceof List<?> list ? list : List.of());
+        m.put("savedAt", s.getCreatedAt().toString());
+        return ResponseEntity.ok(m);
+    }
+
+    @DeleteMapping("/saved-words/{word}")
+    public ResponseEntity<Map<String, Object>> deleteSavedWord(@PathVariable String word) {
+        Optional<SavedWord> opt = savedWordRepo.findByWordIgnoreCase(word.trim());
+        if (opt.isPresent()) {
+            savedWordRepo.delete(opt.get());
+            return ResponseEntity.ok(Map.of("deleted", true, "word", word.trim().toLowerCase(Locale.ROOT)));
+        }
+        return ResponseEntity.ok(Map.of("deleted", false, "word", word.trim().toLowerCase(Locale.ROOT)));
     }
 
     @GetMapping("/settings")

@@ -19,8 +19,8 @@ import {
 } from "@/lib/api";
 
 const SECTIONS = [
-  { key: "ALL", label: "All (128)" },
-  { key: "LISTENING", label: "Listening" },
+  { key: "ALL", label: "All" },
+  { key: "LISTENING", label: "Listening (100)" },
   { key: "READING", label: "Reading" },
   { key: "WRITING", label: "Writing" },
   { key: "SPEAKING", label: "Speaking" },
@@ -59,7 +59,7 @@ function PracticeContent() {
           difficulty,
           search,
           page: "0",
-          size: "150",
+          size: "250",
         });
         const data = await apiFetch<{ items: PracticeTestSummary[]; totalItems: number }>(
           `/api/tests?${params.toString()}`,
@@ -139,6 +139,32 @@ function PracticeContent() {
             {items.length} shown
           </span>
         </div>
+
+        {(section === "LISTENING" || section === "ALL") && (
+          <div className="rounded-2xl bg-sky-50/75 border border-sky-200/80 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+            <span className="text-sky-950 font-medium">
+              <strong>100 Real BBC 6 Minute English Audios</strong> (12 offline MP3 + 88 HTTPS streams). Want official exam-format Section 1–4 mock tapes too?
+            </span>
+            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+              <a
+                href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-700 font-bold hover:bg-sky-100 transition"
+              >
+                British Council ↗
+              </a>
+              <a
+                href="https://ielts.idp.com/prepare/article-free-listening-practice-tests"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-700 font-bold hover:bg-sky-100 transition"
+              >
+                IDP Official ↗
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Catalog Grid */}

@@ -54,42 +54,46 @@ public class DataSeeder implements CommandLineRunner {
             log.info("Seeded default profile for Meet targeting Band 8.0 before 2027-01-06");
         }
 
-        if (testRepo.count() == 0) {
-            try (InputStream is = new ClassPathResource("seed/tests.json").getInputStream()) {
-                JsonNode array = objectMapper.readTree(is);
-                int count = 0;
-                for (JsonNode node : array) {
-                    PracticeTest t = new PracticeTest();
-                    t.setSlug(node.path("slug").asText());
-                    t.setTitle(node.path("title").asText());
-                    t.setSection(node.path("section").asText());
-                    t.setCategory(node.path("category").asText(""));
-                    t.setDifficulty(node.path("difficulty").asText("BAND_8"));
-                    t.setExamTrack(node.path("examTrack").asText("ACADEMIC"));
-                    t.setDurationMinutes(node.path("durationMinutes").asInt(20));
-                    t.setTotalQuestions(node.path("totalQuestions").asInt(1));
-                    t.setDescription(node.path("description").asText(""));
-                    if (!node.path("audioUrl").isMissingNode() && !node.path("audioUrl").isNull()) {
-                        t.setAudioUrl(node.path("audioUrl").asText());
-                    }
-                    if (!node.path("audioRemoteUrl").isMissingNode() && !node.path("audioRemoteUrl").isNull()) {
-                        t.setAudioRemoteUrl(node.path("audioRemoteUrl").asText());
-                    }
-                    if (!node.path("audioDurationSeconds").isMissingNode() && !node.path("audioDurationSeconds").isNull()) {
-                        t.setAudioDurationSeconds(node.path("audioDurationSeconds").asInt());
-                    }
-                    if (!node.path("audioSource").isMissingNode() && !node.path("audioSource").isNull()) {
-                        t.setAudioSource(node.path("audioSource").asText());
-                    }
-                    if (!node.path("audioAccent").isMissingNode() && !node.path("audioAccent").isNull()) {
-                        t.setAudioAccent(node.path("audioAccent").asText());
-                    }
-                    t.setTags(node.path("tags").asText(""));
-                    t.setContentJson(objectMapper.writeValueAsString(node.path("content")));
-                    testRepo.save(t);
-                    count++;
+        try (InputStream is = new ClassPathResource("seed/tests.json").getInputStream()) {
+            JsonNode array = objectMapper.readTree(is);
+            int added = 0;
+            for (JsonNode node : array) {
+                String slug = node.path("slug").asText();
+                if (testRepo.findBySlug(slug).isPresent()) {
+                    continue;
                 }
-                log.info("Seeded {} IELTS practice tests & mock exams into PostgreSQL.", count);
+                PracticeTest t = new PracticeTest();
+                t.setSlug(slug);
+                t.setTitle(node.path("title").asText());
+                t.setSection(node.path("section").asText());
+                t.setCategory(node.path("category").asText(""));
+                t.setDifficulty(node.path("difficulty").asText("BAND_8"));
+                t.setExamTrack(node.path("examTrack").asText("ACADEMIC"));
+                t.setDurationMinutes(node.path("durationMinutes").asInt(20));
+                t.setTotalQuestions(node.path("totalQuestions").asInt(1));
+                t.setDescription(node.path("description").asText(""));
+                if (!node.path("audioUrl").isMissingNode() && !node.path("audioUrl").isNull()) {
+                    t.setAudioUrl(node.path("audioUrl").asText());
+                }
+                if (!node.path("audioRemoteUrl").isMissingNode() && !node.path("audioRemoteUrl").isNull()) {
+                    t.setAudioRemoteUrl(node.path("audioRemoteUrl").asText());
+                }
+                if (!node.path("audioDurationSeconds").isMissingNode() && !node.path("audioDurationSeconds").isNull()) {
+                    t.setAudioDurationSeconds(node.path("audioDurationSeconds").asInt());
+                }
+                if (!node.path("audioSource").isMissingNode() && !node.path("audioSource").isNull()) {
+                    t.setAudioSource(node.path("audioSource").asText());
+                }
+                if (!node.path("audioAccent").isMissingNode() && !node.path("audioAccent").isNull()) {
+                    t.setAudioAccent(node.path("audioAccent").asText());
+                }
+                t.setTags(node.path("tags").asText(""));
+                t.setContentJson(objectMapper.writeValueAsString(node.path("content")));
+                testRepo.save(t);
+                added++;
+            }
+            if (added > 0) {
+                log.info("Synced {} new IELTS practice tests into PostgreSQL (total: {}).", added, testRepo.count());
             }
         }
 

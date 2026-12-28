@@ -89,7 +89,7 @@ export default function DashboardPage() {
   }
 
   const sectionCards = [
-    { key: "LISTENING", label: "Listening", icon: Headphones, sub: `${data.catalogCounts.LISTENING || 30} BBC Audio Packs`, color: "text-sky-600", bg: "bg-sky-50" },
+    { key: "LISTENING", label: "Listening", icon: Headphones, sub: `${data.catalogCounts.LISTENING || 100} BBC Audio Packs`, color: "text-sky-600", bg: "bg-sky-50" },
     { key: "READING", label: "Reading", icon: BookOpen, sub: `${data.catalogCounts.READING || 30} Academic Passages`, color: "text-emerald-600", bg: "bg-emerald-50" },
     { key: "WRITING", label: "Writing", icon: PenTool, sub: `${data.catalogCounts.WRITING || 30} Task 1 & 2 Prompts`, color: "text-violet-600", bg: "bg-violet-50" },
     { key: "SPEAKING", label: "Speaking", icon: Mic, sub: `${data.catalogCounts.SPEAKING || 28} Cue Cards & Mic`, color: "text-amber-600", bg: "bg-amber-50" },
@@ -187,7 +187,7 @@ export default function DashboardPage() {
       </section>
 
       {/* LRWS Section Cards */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 min-w-0">
         {sectionCards.map(({ key, label, icon: Icon, sub, color, bg }) => {
           const band = data.sectionBands[key] || 0;
           const attempts = data.sectionAttempts[key] || 0;
@@ -198,7 +198,7 @@ export default function DashboardPage() {
             <Link
               key={key}
               href={`/practice?section=${key}`}
-              className="group rounded-2xl bg-white border border-slate-200/80 p-4 shadow-card hover:border-brand/40 transition active:scale-[0.98]"
+              className="group min-w-0 rounded-2xl bg-white border border-slate-200/80 p-4 shadow-card hover:border-brand/40 transition active:scale-[0.98]"
             >
               <div className="flex items-start justify-between">
                 <div className={`h-10 w-10 rounded-xl ${bg} ${color} flex items-center justify-center`}>
@@ -331,7 +331,7 @@ export default function DashboardPage() {
               <div className="text-xs text-slate-600">164-min official format</div>
             </Link>
             <Link
-              href="/plan?tab=vocab"
+              href="/vocabulary"
               className="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-4 hover:border-mastery/50 transition active:scale-[0.98]"
             >
               <Award className="w-5 h-5 text-mastery" />
