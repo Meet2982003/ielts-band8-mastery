@@ -1,0 +1,11 @@
+name = "ielts-backend-keep-alive"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+# Runs every 10 minutes (144/day out of 100,000 free/day)
+# Keeps Render Free awake inside 750 free hrs/month while Neon DB stays asleep
+crons = ["*/10 * * * *"]
+
+[vars]
+PING_URL = "https://ielts-mastery-backend.onrender.com/api/ping"
