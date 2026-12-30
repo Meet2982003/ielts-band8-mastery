@@ -4,6 +4,9 @@ services:
     runtime: docker
     rootDir: backend
     plan: free
+    buildFilter:
+      paths:
+        - backend/**
     envVars:
       - key: DATABASE_URL
         sync: false

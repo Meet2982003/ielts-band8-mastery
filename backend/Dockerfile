@@ -1,10 +1,14 @@
 # Multi-stage Dockerfile for Spring Boot 3.3.5 + Java 21
 FROM maven:3.9.9-eclipse-temurin-21 AS builder
 WORKDIR /app
+# Use Google's official Maven Central mirror to avoid HTTP 429 rate limits on shared cloud build IPs
+RUN mkdir -p /root/.m2 && printf '%s\n' \
+  '<settings><mirrors><mirror><id>google-maven-central</id><name>GCS Maven Central mirror</name><url>https://maven-central.storage-download.googleapis.com/maven2</url><mirrorOf>central</mirrorOf></mirror></mirrors></settings>' \
+  > /root/.m2/settings.xml
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
+RUN mvn -q -B -DskipTests -Dmaven.artifact.threads=2 dependency:resolve dependency:resolve-plugins
 COPY src ./src
-RUN mvn -q -DskipTests package
+RUN mvn -q -B -DskipTests -Dmaven.artifact.threads=2 -Dmaven.wagon.http.retryHandler.count=5 package
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
