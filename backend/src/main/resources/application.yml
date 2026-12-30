@@ -4,13 +4,14 @@ server:
 spring:
   application:
     name: ielts-mastery-backend
+  jmx:
+    enabled: false
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: false
   jackson:
     serialization:

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -47,22 +47,60 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [suggestRegister, setSuggestRegister] = useState(false);
   const [serverStatus, setServerStatus] = useState<"checking" | "ready" | "waking">("checking");
+  const [wakeSeconds, setWakeSeconds] = useState(0);
+  const cancelAutoLoginRef = useRef(false);
 
-  // Silently warm up backend as soon as login screen opens (prevents cold-start delay on submit)
+  // Warm up backend as soon as login screen opens and keep polling until ready
   useEffect(() => {
     let active = true;
-    fetch("/api/backend/api/ping", { cache: "no-store" })
-      .then((res) => {
+    let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    const startedAt = Date.now();
+
+    const ping = async () => {
+      try {
+        const res = await fetch("/api/backend/api/ping", { cache: "no-store" });
         if (!active) return;
-        setServerStatus(res.status >= 500 ? "waking" : "ready");
-      })
-      .catch(() => {
-        if (active) setServerStatus("waking");
-      });
+        if (res.ok) {
+          setServerStatus("ready");
+          setWakeSeconds(0);
+          return;
+        }
+        setServerStatus("waking");
+      } catch {
+        if (!active) return;
+        setServerStatus("waking");
+      }
+      setWakeSeconds(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+      pollTimer = setTimeout(ping, 4000);
+    };
+
+    ping();
     return () => {
       active = false;
+      cancelAutoLoginRef.current = true;
+      if (pollTimer) clearTimeout(pollTimer);
     };
   }, []);
+
+  const waitForBackendReady = async (maxWaitMs = 180000): Promise<boolean> => {
+    const start = Date.now();
+    setServerStatus("waking");
+    while (!cancelAutoLoginRef.current && Date.now() - start < maxWaitMs) {
+      setWakeSeconds(Math.max(1, Math.round((Date.now() - start) / 1000)));
+      try {
+        const res = await fetch("/api/backend/api/ping", { cache: "no-store" });
+        if (res.ok) {
+          setServerStatus("ready");
+          setWakeSeconds(0);
+          return true;
+        }
+      } catch {
+        // still waking
+      }
+      await new Promise((r) => setTimeout(r, 3500));
+    }
+    return false;
+  };
 
   const switchMode = (next: Mode, prefillIdentifier?: string) => {
     setMode(next);
@@ -81,15 +119,34 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
     setSuggestRegister(false);
+    cancelAutoLoginRef.current = false;
     setSubmitting(true);
-    try {
-      const res = await apiFetch<{ user: UserProfile }>("/api/auth/login", {
+    const attemptLogin = () =>
+      apiFetch<{ user: UserProfile }>("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({
           identifier: identifier.trim(),
           password: loginPassword,
         }),
       });
+    try {
+      let res: { user: UserProfile };
+      try {
+        res = await attemptLogin();
+      } catch (firstErr) {
+        if (
+          firstErr instanceof ApiError &&
+          (firstErr.code === "BACKEND_WAKING" || firstErr.status === 502 || firstErr.status === 503 || firstErr.status === 504)
+        ) {
+          const awake = await waitForBackendReady();
+          if (!awake) {
+            throw firstErr;
+          }
+          res = await attemptLogin();
+        } else {
+          throw firstErr;
+        }
+      }
       setUser(res.user);
       router.replace("/");
     } catch (err) {
@@ -195,9 +252,27 @@ export default function LoginPage() {
 
           {/* Gentle Backend Status Notice when free-tier container is waking */}
           {serverStatus === "waking" && !error && (
-            <div className="mb-4 rounded-xl border border-amber-500/35 bg-amber-950/35 px-3.5 py-2.5 text-[12px] text-amber-200 flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-amber-400" />
-              <span>Server is starting up — please wait a few seconds before submitting.</span>
+            <div className="mb-4 rounded-xl border border-amber-500/35 bg-amber-950/35 px-3.5 py-2.5 text-[12px] text-amber-200 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-amber-400" />
+                <span>
+                  {submitting
+                    ? `Waking server (${wakeSeconds}s) — signing you in automatically…`
+                    : `Server is waking up (${wakeSeconds}s) — we'll notify you as soon as it's ready.`}
+                </span>
+              </div>
+              {submitting && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    cancelAutoLoginRef.current = true;
+                    setSubmitting(false);
+                  }}
+                  className="text-[11px] font-semibold text-amber-300 hover:text-white underline shrink-0"
+                >
+                  Cancel
+                </button>
+              )}
             </div>
           )}
 
@@ -504,7 +579,7 @@ export default function LoginPage() {
           {/* Subtle top badge */}
           <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A1326] border border-[#1E3A8A]/60 text-[11px] font-semibold text-blue-200 self-center lg:self-end">
             <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
-            <span>198+ Tests · 100 BBC Audios · AI Coach Aria</span>
+            <span>203+ Tests · 100 BBC Audios · AI Coach Aria</span>
           </div>
 
           {/* Center Animated Student Inside Glowing Blue Ring */}

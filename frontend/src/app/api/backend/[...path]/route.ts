@@ -58,13 +58,16 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   const hasBody = method !== "GET" && method !== "HEAD" && method !== "DELETE";
   const body = hasBody ? await request.text() : undefined;
 
+  const isPing = normalizedPath === "/api/ping";
+  const timeoutMs = isPing ? 10000 : 25000;
+
   let upstream: Response;
   try {
-    upstream = await fetchUpstream(targetUrl, method, headers, body);
-    // One automatic retry on idempotent GET if backend just started waking
-    if (method === "GET" && GATEWAY_STATUSES.has(upstream.status)) {
+    upstream = await fetchUpstream(targetUrl, method, headers, body, timeoutMs);
+    // One automatic retry on idempotent GET (except /api/ping polls) if backend just started waking
+    if (method === "GET" && !isPing && GATEWAY_STATUSES.has(upstream.status)) {
       await new Promise((r) => setTimeout(r, 2000));
-      upstream = await fetchUpstream(targetUrl, method, headers, body);
+      upstream = await fetchUpstream(targetUrl, method, headers, body, timeoutMs);
     }
   } catch {
     return wakingResponse();
