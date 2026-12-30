@@ -205,6 +205,7 @@ export default function TestRunnerPage() {
         }
       );
       setResult(res.grading);
+      window.dispatchEvent(new Event("ielts:flush-study-timer"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       // ignore

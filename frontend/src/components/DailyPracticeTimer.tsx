@@ -152,6 +152,17 @@ export default function DailyPracticeTimer() {
       }).catch(() => {});
     };
 
+    const flushBeacon = () => {
+      if (activeSecondsRef.current > 0) {
+        navigator.sendBeacon?.(
+          "/api/backend/api/daily-study",
+          new Blob([JSON.stringify({ activeSeconds: activeSecondsRef.current })], {
+            type: "application/json",
+          })
+        );
+      }
+    };
+
     const tick = setInterval(() => {
       const currentToday = todayKey();
       if (currentToday !== dateKeyRef.current) {
@@ -171,27 +182,32 @@ export default function DailyPracticeTimer() {
         activeSecondsRef.current = next;
         setActiveSeconds(next);
 
-        if (next % 15 === 0) {
+        // Save only every 10 minutes while actively studying (lets Neon DB sleep between saves!)
+        if (next % 600 === 0) {
           syncToDb(next);
         }
       }
     }, 1000);
 
-    const flushSave = () => {
-      if (activeSecondsRef.current > 0) {
-        navigator.sendBeacon?.(
-          "/api/backend/api/daily-study",
-          new Blob([JSON.stringify({ activeSeconds: activeSecondsRef.current })], {
-            type: "application/json",
-          })
-        );
+    const onVisibilityFlush = () => {
+      if (document.visibilityState === "hidden") {
+        flushBeacon();
       }
     };
-    window.addEventListener("pagehide", flushSave);
+
+    const onExplicitFlush = () => {
+      syncToDb(activeSecondsRef.current);
+    };
+
+    window.addEventListener("pagehide", flushBeacon);
+    document.addEventListener("visibilitychange", onVisibilityFlush);
+    window.addEventListener("ielts:flush-study-timer", onExplicitFlush);
 
     return () => {
       clearInterval(tick);
-      window.removeEventListener("pagehide", flushSave);
+      window.removeEventListener("pagehide", flushBeacon);
+      document.removeEventListener("visibilitychange", onVisibilityFlush);
+      window.removeEventListener("ielts:flush-study-timer", onExplicitFlush);
       syncToDb(activeSecondsRef.current);
     };
   }, [user?.id, loadedUserId]);
@@ -271,7 +287,14 @@ export default function DailyPracticeTimer() {
         onClick={() => {
           lastActivityRef.current = Date.now();
           setIsIdle(false);
-          setManualPaused((p) => !p);
+          setManualPaused((p) => {
+            const nextPaused = !p;
+            // Flush current progress immediately when pausing
+            if (nextPaused && activeSecondsRef.current > 0) {
+              window.dispatchEvent(new Event("ielts:flush-study-timer"));
+            }
+            return nextPaused;
+          });
         }}
         className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 active:scale-95 transition"
         aria-label={manualPaused ? "Resume daily timer" : "Pause daily timer"}

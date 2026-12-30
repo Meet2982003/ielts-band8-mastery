@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
 @RequestMapping("/api")
@@ -31,6 +32,10 @@ public class ApiController {
     private final IeltsScoringService scoringService;
     private final CoachService coachService;
     private final AuthService authService;
+    private static final long TEST_CACHE_TTL_MS = 30 * 60 * 1000L; // 30 minutes
+    private record CachedTest(Map<String, Object> payload, long expiresAt) {}
+    private final Map<Long, CachedTest> testCacheById = new ConcurrentHashMap<>();
+    private final Map<String, CachedTest> testCacheBySlug = new ConcurrentHashMap<>();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public ApiController(PracticeTestRepository testRepo,
@@ -212,15 +217,37 @@ public class ApiController {
 
     @GetMapping("/tests/{id}")
     public ResponseEntity<Map<String, Object>> getTest(@PathVariable Long id) {
+        long now = System.currentTimeMillis();
+        CachedTest hit = testCacheById.get(id);
+        if (hit != null && hit.expiresAt() > now) {
+            return ResponseEntity.ok(hit.payload());
+        }
         return testRepo.findById(id)
-                .map(t -> ResponseEntity.ok(serializeFullTest(t)))
+                .map(t -> {
+                    Map<String, Object> serialized = Collections.unmodifiableMap(serializeFullTest(t));
+                    CachedTest entry = new CachedTest(serialized, now + TEST_CACHE_TTL_MS);
+                    testCacheById.put(t.getId(), entry);
+                    if (t.getSlug() != null) testCacheBySlug.put(t.getSlug(), entry);
+                    return ResponseEntity.ok(serialized);
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/tests/slug/{slug}")
     public ResponseEntity<Map<String, Object>> getTestBySlug(@PathVariable String slug) {
+        long now = System.currentTimeMillis();
+        CachedTest hit = testCacheBySlug.get(slug);
+        if (hit != null && hit.expiresAt() > now) {
+            return ResponseEntity.ok(hit.payload());
+        }
         return testRepo.findBySlug(slug)
-                .map(t -> ResponseEntity.ok(serializeFullTest(t)))
+                .map(t -> {
+                    Map<String, Object> serialized = Collections.unmodifiableMap(serializeFullTest(t));
+                    CachedTest entry = new CachedTest(serialized, now + TEST_CACHE_TTL_MS);
+                    testCacheById.put(t.getId(), entry);
+                    if (t.getSlug() != null) testCacheBySlug.put(t.getSlug(), entry);
+                    return ResponseEntity.ok(serialized);
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 
